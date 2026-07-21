@@ -16,7 +16,8 @@ import {
   Camera,
   MessageSquare,
   ArrowLeft,
-  Trash2
+  Trash2,
+  ChefHat
 } from 'lucide-react';
 
 export default function DetectPage() {
@@ -33,7 +34,7 @@ export default function DetectPage() {
   const { items: inventory } = useSelector((state) => state.inventory);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
 
-  const [mobileTab, setMobileTab] = useState(1); // 1 = Scanner/Inventory, 2 = Recipes/AI Chat
+  const [mobileTab, setMobileTab] = useState(1); // 1 = Scanner/Inventory, 2 = Recipes, 3 = AI Assistant
   const [uploadedImage, setUploadedImage] = useState(null);
 
   return (
@@ -125,13 +126,25 @@ export default function DetectPage() {
               {mobileTab === 2 && (
                 <motion.div
                   key="mob-tab-2"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="space-y-6 flex-grow flex flex-col"
+                >
+                  <RecipeFeed />
+                </motion.div>
+              )}
+
+              {mobileTab === 3 && (
+                <motion.div
+                  key="mob-tab-3"
                   initial={{ opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
                   transition={{ duration: 0.2 }}
                   className="space-y-6 flex-grow flex flex-col"
                 >
-                  <RecipeFeed />
                   <ChatBox />
                 </motion.div>
               )}
@@ -162,6 +175,16 @@ export default function DetectPage() {
               onClick={() => setMobileTab(2)}
               className={`flex flex-col items-center space-y-1 cursor-pointer transition-colors ${
                 mobileTab === 2 ? 'text-accent' : 'text-lightMuted dark:text-darkMuted'
+              }`}
+            >
+              <ChefHat className="w-5 h-5" />
+              <span className="text-[9px] font-medium tracking-wide">{isRtl ? 'الوصفات' : 'Recipes'}</span>
+            </button>
+
+            <button
+              onClick={() => setMobileTab(3)}
+              className={`flex flex-col items-center space-y-1 cursor-pointer transition-colors ${
+                mobileTab === 3 ? 'text-accent' : 'text-lightMuted dark:text-darkMuted'
               }`}
             >
               <MessageSquare className="w-5 h-5" />

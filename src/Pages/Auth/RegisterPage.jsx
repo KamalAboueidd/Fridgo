@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { registerStart, registerSuccess } from '../../store/authSlice';
+import { loadUserInventory } from '../../store/inventorySlice';
+import { loadUserChat } from '../../store/chatSlice';
 import { useToast } from '../../components/ui/Toast';
 import { Eye, EyeOff, Lock, Mail, User, Loader2 } from 'lucide-react';
 import Layout from '../../components/Layout';
@@ -45,6 +47,8 @@ export default function RegisterPage() {
         user: { email, name },
         token: 'mock_jwt_token_xyz_123'
       }));
+      dispatch(loadUserInventory());
+      dispatch(loadUserChat());
       showToast('Account created! Welcome to Fridgo.', 'success');
       navigate('/detect');
     }, 1200);
