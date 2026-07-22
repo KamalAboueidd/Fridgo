@@ -1,4 +1,4 @@
-# 🥦 Fridgo | Smart Kitchen Companion & Cooking Dashboard 🤖
+#  Fridgo | Smart Kitchen Companion & Cooking Dashboard 
 
 <p align="center">
   <img src="./public/favicon.svg" width="80" height="80" alt="Fridgo Logo" />
@@ -50,22 +50,4 @@
 
 ---
 
-## 🚀 Getting Started
 
-To run this project locally, follow these simple steps:
-
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-   *The development server will run locally at `http://localhost:5173`.*
-
-3. **Build for production:**
-   ```bash
-   npm run build
-   ```

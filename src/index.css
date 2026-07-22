@@ -121,3 +121,19 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Visual scan-line animation overlay */
+@keyframes scan-line {
+  0%, 100% {
+    top: 0%;
+    opacity: 0.3;
+  }
+  50% {
+    top: 100%;
+    opacity: 0.95;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 4s ease-in-out infinite;
+}
