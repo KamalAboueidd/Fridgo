@@ -34,15 +34,13 @@ export default function ForgotPasswordPage() {
 
   return (
     <Layout>
-      <div className="w-full max-w-7xl mx-auto px-4 md:px-6 py-12 relative min-h-[75vh] flex-grow flex items-center justify-center">
-        {/* Tech Glowing Accents */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="w-full max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12 relative min-h-[75vh] flex-grow flex items-center justify-center overflow-hidden">
 
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
           
           {/* Form Card */}
           <div className={`flex justify-center w-full ${isRtl ? 'lg:order-2' : 'lg:order-1'}`}>
-            <div className="max-w-md w-full space-y-6 bg-white/80 dark:bg-[#131A26]/40 p-8 rounded-3xl shadow-lg dark:shadow-2xl relative z-10 backdrop-blur-md">
+            <div className="max-w-md w-full space-y-6 bg-white dark:bg-[#121214] p-7 sm:p-8 rounded-3xl shadow-lg dark:shadow-2xl relative z-10">
               <div className="flex flex-col items-center">
                 <img
                   src={logoImg}
@@ -134,14 +132,13 @@ export default function ForgotPasswordPage() {
               </p>
             </div>
 
-            {/* Main Floating Image */}
-            <div className="relative z-10 w-full overflow-hidden rounded-3xl shadow-2xl bg-white/50 dark:bg-white/[0.02] backdrop-blur-sm aspect-[16/10] group">
+            {/* Main Image */}
+            <div className="relative z-10 w-full overflow-hidden rounded-3xl shadow-2xl bg-white/50 dark:bg-[#121214] aspect-[16/10]">
               <img
                 src="/fridge_scanner_hero.png"
                 alt="Recovering password scan"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-x-0 h-0.5 bg-accent/70 shadow-[0_0_8px_#10b981] animate-scan-line pointer-events-none" />
             </div>
           </div>
 
