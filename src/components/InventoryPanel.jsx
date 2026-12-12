@@ -41,19 +41,19 @@ export default function InventoryPanel() {
   };
 
   return (
-    <div className={`glass-panel p-5 rounded-3xl border-lightBorder dark:border-darkBorder flex flex-col flex-grow min-h-[380px] ${
+    <div className={`glass-panel p-5 sm:p-6 rounded-3xl flex flex-col flex-grow min-h-[360px] ${
       isRtl ? 'text-right' : 'text-left'
     }`}>
       <div className={`flex justify-between items-center mb-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
         <div>
           <h3 className="font-bold text-base text-lightText dark:text-white mb-0.5">{t('detectedInventory')}</h3>
-          <span className="text-[10px] text-lightMuted dark:text-darkMuted font-mono uppercase tracking-wider">
+          <span className="text-xs text-lightMuted dark:text-darkMuted">
             {t('ingredientsCataloged', { count: inventory.length })}
           </span>
         </div>
         <button
           onClick={() => setShowAddForm(!showAddForm)}
-          className="p-1.5 rounded-lg border border-lightBorder dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 text-lightMuted dark:text-darkMuted hover:text-accent cursor-pointer"
+          className="p-2 rounded-xl bg-slate-100 dark:bg-[#18181B] hover:bg-slate-200 dark:hover:bg-[#222226] text-lightMuted dark:text-darkMuted hover:text-accent cursor-pointer transition-colors"
           title={t('addManualItem')}
         >
           {showAddForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -68,11 +68,11 @@ export default function InventoryPanel() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             onSubmit={handleAddItem}
-            className="border border-lightBorder dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] p-4 rounded-2xl mb-4 space-y-3 overflow-hidden"
+            className="bg-slate-50 dark:bg-[#18181B] p-4 rounded-2xl mb-4 space-y-3 overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[10px] font-bold text-lightMuted dark:text-darkMuted uppercase mb-1 block">
+                <label className="text-[11px] font-semibold text-lightMuted dark:text-darkMuted mb-1 block">
                   {t('ingredientName')}
                 </label>
                 <input
@@ -81,17 +81,17 @@ export default function InventoryPanel() {
                   value={manualItemName}
                   onChange={(e) => setManualItemName(e.target.value)}
                   placeholder="e.g. Avocado"
-                  className="w-full bg-white dark:bg-white/5 border border-lightBorder dark:border-white/10 rounded-lg p-2 text-xs text-lightText dark:text-white focus:outline-none focus:border-accent"
+                  className="w-full bg-white dark:bg-[#121214] rounded-xl p-2.5 text-xs text-lightText dark:text-white focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-lightMuted dark:text-darkMuted uppercase mb-1 block">
+                <label className="text-[11px] font-semibold text-lightMuted dark:text-darkMuted mb-1 block">
                   {t('ingredientCategory')}
                 </label>
                 <select
                   value={manualItemCategory}
                   onChange={(e) => setManualItemCategory(e.target.value)}
-                  className="w-full bg-white dark:bg-[#131A26] border border-lightBorder dark:border-white/10 rounded-lg p-2 text-xs text-lightText dark:text-white focus:outline-none focus:border-accent"
+                  className="w-full bg-white dark:bg-[#121214] rounded-xl p-2.5 text-xs text-lightText dark:text-white focus:outline-none focus:ring-1 focus:ring-accent"
                 >
                   <option value="Vegetables">{isRtl ? 'خضار' : 'Vegetables'}</option>
                   <option value="Dairy/Protein">{isRtl ? 'ألبان وبروتينات' : 'Dairy/Protein'}</option>
@@ -108,11 +108,11 @@ export default function InventoryPanel() {
                 placeholder={t('ingredientQty')}
                 value={manualItemQty}
                 onChange={(e) => setManualItemQty(e.target.value)}
-                className="flex-grow bg-white dark:bg-white/5 border border-lightBorder dark:border-white/10 rounded-lg p-2 text-xs text-lightText dark:text-white focus:outline-none focus:border-accent"
+                className="flex-grow bg-white dark:bg-[#121214] rounded-xl p-2.5 text-xs text-lightText dark:text-white focus:outline-none focus:ring-1 focus:ring-accent"
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-accent text-white font-bold text-xs rounded-lg hover:shadow-accent-glow cursor-pointer"
+                className="px-4 py-2 bg-accent hover:bg-emerald-600 text-white font-bold text-xs rounded-xl cursor-pointer transition-colors"
               >
                 {t('addBtn')}
               </button>
@@ -122,15 +122,14 @@ export default function InventoryPanel() {
       </AnimatePresence>
 
       {/* Catalog Items list */}
-      <div className="flex-grow overflow-y-auto max-h-[340px] pr-2 space-y-2">
+      <div className="flex-grow overflow-y-auto max-h-[340px] pr-1 space-y-2.5">
         {scanning ? (
           <InventorySkeleton />
         ) : inventory.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-200 dark:border-white/5 rounded-2xl bg-slate-50/50 dark:bg-white/[0.01]">
-            <span className="text-2xl mb-2">🥬</span>
+          <div className="h-full flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-slate-50 dark:bg-[#18181B]">
             <p className="text-xs font-semibold text-lightText dark:text-white">{isRtl ? 'قائمة المخزون فارغة' : 'Your inventory is empty'}</p>
-            <p className="text-[10px] text-lightMuted dark:text-darkMuted mt-1">
-              {isRtl ? 'ارفع صورة للتلاجة أو أضف مواد يدوياً للبدء' : 'Upload a photo or add items manually to start planning recipes.'}
+            <p className="text-[11px] text-lightMuted dark:text-darkMuted mt-1">
+              {isRtl ? 'ارفع صورة للثلاجة أو أضف مواد يدوياً للبدء' : 'Upload a photo or add items manually to start planning recipes.'}
             </p>
           </div>
         ) : (
@@ -141,35 +140,36 @@ export default function InventoryPanel() {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
-                className={`flex items-center justify-between p-3 rounded-xl border border-lightBorder dark:border-white/5 bg-slate-50/30 dark:bg-white/[0.01] hover:bg-white dark:hover:bg-white/[0.03] transition-colors ${
+                className={`flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-[#18181B] hover:bg-slate-100/80 dark:hover:bg-[#1E1E22] transition-colors ${
                   isRtl ? 'flex-row-reverse' : ''
                 }`}
               >
-                <div className={`flex items-center space-x-3 ${isRtl ? 'space-x-reverse' : ''}`}>
-                  <div className="w-2 h-2 rounded-full bg-accent" />
+                <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <div className="w-2 h-2 rounded-full bg-accent shrink-0" />
                   <div>
                     <p className="text-xs font-bold text-lightText dark:text-white">{item.name}</p>
-                    <p className="text-[10px] text-lightMuted dark:text-darkMuted">
+                    <p className="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5">
                       {isRtl && item.category === 'Vegetables' ? 'خضار' :
                        isRtl && item.category === 'Dairy/Protein' ? 'ألبان وبروتينات' :
                        isRtl && item.category === 'Meat/Fish' ? 'لحوم وأسماك' :
                        isRtl && item.category === 'Fruits' ? 'فواكه' :
                        isRtl && item.category === 'Bakery' ? 'مخبوزات' :
                        isRtl && item.category === 'Other' ? 'أخرى' :
-                       item.category} • {item.quantity}
+                       item.category} · {item.quantity}
                     </p>
                   </div>
                 </div>
 
-                <div className={`flex items-center space-x-3 ${isRtl ? 'space-x-reverse' : ''}`}>
+                <div className={`flex items-center gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
                   {item.confidence < 1.0 && (
-                    <span className="text-[9px] font-mono font-bold text-accent bg-accent/10 px-2 py-0.5 rounded border border-accent/20">
-                      {Math.round(item.confidence * 100)}% {isRtl ? 'مطابقة' : 'Match'}
+                    <span className="text-[11px] font-semibold text-accent bg-accent/10 px-2.5 py-0.5 rounded-full">
+                      {Math.round(item.confidence * 100)}%
                     </span>
                   )}
                   <button
                     onClick={() => handleRemoveItem(item.id, item.name)}
-                    className="p-1 text-lightMuted dark:text-darkMuted hover:text-rose-400 rounded transition-colors cursor-pointer"
+                    className="p-1.5 text-lightMuted dark:text-darkMuted hover:text-red-500 rounded-lg transition-colors cursor-pointer"
+                    title="Remove item"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
