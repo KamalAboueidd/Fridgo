@@ -8,22 +8,13 @@ import { useLanguage } from '../../hooks/LanguageContext';
 export default function LandingPage() {
   const { t, isRtl, language } = useLanguage();
   const [activeStep, setActiveStep] = useState(0);
-  const [scanStep, setScanStep] = useState(0);
   const [faqOpen, setFaqOpen] = useState({});
 
   useEffect(() => {
     document.title = language === 'en'
-      ? 'Fridgo | AI-Powered Smart Refrigerator & Culinary Companion'
+      ? 'Fridgo | Smart Refrigerator & Culinary Companion'
       : 'Fridgo | رفيق المطبخ الذكي ولوحة المأكولات';
   }, [language]);
-
-  // Cycle the interactive scan items display
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setScanStep((prev) => (prev + 1) % 4);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, []);
 
   const toggleFaq = (idx) => {
     setFaqOpen(prev => ({
@@ -62,31 +53,31 @@ export default function LandingPage() {
       name: "الشيف ياسين المنصوري",
       role: "رئيس طهاة تنفيذي",
       quote: "فريدجو غيرت طريقة عملنا في المطبخ تماماً. الفحص البصري سريع للغاية وموديل الوصفات دقيق ويقترح وجبات رائعة بمكونات بسيطة.",
-      avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=150&auto=format&fit=crop"
+      gradient: "from-emerald-400 via-teal-500 to-cyan-600"
     },
     {
       name: "د. أميرة يوسف",
       role: "أخصائية تغذية علاجية",
       quote: "الهدر الغذائي انخفض لدينا إلى الصفر تقريباً. المنصة تنبهنا للمواد القريبة من التلف ونطبخ بها فوراً بناءً على الجداول المقترحة.",
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop"
+      gradient: "from-fuchsia-500 via-purple-500 to-orange-400"
     },
     {
       name: "الأستاذ عمر فاروق",
       role: "محب للطهي المنزلي",
       quote: "أعشق المساعد الذكي كثيراً، استبدل المكونات بسهولة ببدائل صحية وأحضر أطباقاً فاخرة بما يتوفر في ثلاجتي بكل سلاسة.",
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop"
+      gradient: "from-sky-400 via-blue-500 to-indigo-600"
     },
     {
       name: "نادية سليمان",
       role: "مدونة طعام وصانعة محتوى",
       quote: "تصميم المنصة رائع ومريح للعين والوضع الفاتح مذهل جداً، والتنقل الفوري بين اللغات جعل التجربة غاية في السلاسة.",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop"
+      gradient: "from-amber-400 via-orange-500 to-rose-500"
     },
     {
       name: "خالد مراد",
       role: "طاهٍ هاوٍ",
       quote: "أفضل تطبيق مطبخ استخدمته على الإطلاق. محرك الاكتشاف ذكي والمقترحات عملية وسريعة وتوفر الكثير من المشاوير للبقالة.",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop"
+      gradient: "from-teal-300 via-emerald-500 to-blue-600"
     }
   ];
 
@@ -116,19 +107,17 @@ export default function LandingPage() {
         {/* Background image covering full section */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/fridge_smart_scan_hero.png"
-            alt="Culinary Scan Visual"
-            className="w-full h-full object-cover object-center opacity-85"
+            src="/fridge_hero_editorial.jpg"
+            alt="Fridgo Modern Kitchen"
+            className="w-full h-full object-cover object-center opacity-90"
           />
           {/* Dark linear gradient mask */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/50 to-transparent" />
         </div>
 
-        {/* Content overlayed inside a centered layout helper */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto">
-          <div className={`max-w-2xl flex flex-col ${
-            isRtl ? 'text-right items-end' : 'text-left items-start'
-          }`}>
+        {/* Content overlayed inside a centered layout helper — always stays on the dark left side */}
+        <div dir="ltr" className="relative z-10 w-full max-w-7xl mx-auto">
+          <div className="max-w-2xl flex flex-col text-left items-start">
             {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
@@ -137,7 +126,7 @@ export default function LandingPage() {
               className="text-4xl md:text-6xl font-sans font-black tracking-tight leading-[1.1] mb-6 text-white"
             >
               {t('heroTitlePart1')} <br />
-              <span className="bg-gradient-to-r from-accent via-emerald-600 to-accent-coral bg-clip-text text-transparent dark:from-accent dark:via-cyan-300 dark:to-white">
+              <span className="text-accent">
                 {t('heroTitlePart2')}
               </span>
             </motion.h1>
@@ -181,233 +170,244 @@ export default function LandingPage() {
       {/* Centered Content Below the Fold (Theme-controlled light/dark backgrounds) */}
       <div className="w-full max-w-7xl mx-auto px-6 py-16 flex flex-col space-y-24 md:space-y-36">
         
-        {/* Bento Props */}
-        <section id="features" className="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-mt-28">
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#131A26]/40 shadow-sm border border-slate-100 dark:border-white/5">
-            <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <Scan className="w-4 h-4 text-accent" />
+        {/* Value Propositions — Clean Editorial Strip (No Card Boxes) */}
+        <section id="features" className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-y border-white/10 scroll-mt-28">
+          <div className={`py-7 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <div className={`mb-3 flex ${isRtl ? 'justify-end' : 'justify-start'}`}>
+              <Scan className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="font-semibold text-base text-lightText dark:text-white mb-1.5">{t('instantScanTitle')}</h3>
-            <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">{t('instantScanDesc')}</p>
+            <h3 className="font-bold text-base text-white mb-2">{t('instantScanTitle')}</h3>
+            <p className="text-xs text-darkMuted leading-relaxed">{t('instantScanDesc')}</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#131A26]/40 shadow-sm border border-slate-100 dark:border-white/5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-4">
-              <ChefHat className="w-4 h-4 text-emerald-500" />
+          <div className={`py-7 md:py-8 md:px-8 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <div className={`mb-3 flex ${isRtl ? 'justify-end' : 'justify-start'}`}>
+              <ChefHat className="w-5 h-5 text-emerald-500" />
             </div>
-            <h3 className="font-semibold text-base text-lightText dark:text-white mb-1.5">{t('smartRecipesTitle')}</h3>
-            <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">{t('smartRecipesDesc')}</p>
+            <h3 className="font-bold text-base text-white mb-2">{t('smartRecipesTitle')}</h3>
+            <p className="text-xs text-darkMuted leading-relaxed">{t('smartRecipesDesc')}</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#131A26]/40 shadow-sm border border-slate-100 dark:border-white/5">
-            <div className="w-8 h-8 rounded-lg bg-accent-coral/10 flex items-center justify-center mb-4">
-              <Leaf className="w-4 h-4 text-accent-coral" />
+          <div className={`py-7 md:py-8 md:px-8 first:md:pl-0 last:md:pr-0 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <div className={`mb-3 flex ${isRtl ? 'justify-end' : 'justify-start'}`}>
+              <Leaf className="w-5 h-5 text-accent-coral" />
             </div>
-            <h3 className="font-semibold text-base text-lightText dark:text-white mb-1.5">{t('zeroWasteTitle')}</h3>
-            <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">{t('zeroWasteDesc')}</p>
+            <h3 className="font-bold text-base text-white mb-2">{t('zeroWasteTitle')}</h3>
+            <p className="text-xs text-darkMuted leading-relaxed">{t('zeroWasteDesc')}</p>
           </div>
         </section>
 
         {/* LIVE DEMO BENTO GRID SECTION */}
         <section id="demo" className="scroll-mt-28">
-          <div className="text-center max-w-xl mx-auto mb-16">
+          <div className="text-center max-w-xl mx-auto mb-12 md:mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-lightText dark:text-white mb-3">
               {t('realtimeVisionTitle')}
             </h2>
-            <p className="text-lightMuted dark:text-darkMuted text-xs">
+            <p className="text-lightMuted dark:text-darkMuted text-xs md:text-sm">
               {t('realtimeVisionDesc')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Fridge Visual Scan Mock (Left 7-columns) */}
-            <div className="lg:col-span-7 rounded-3xl glass-panel p-6 border-lightBorder dark:border-white/10 flex flex-col justify-between overflow-hidden relative min-h-[350px] md:min-h-[450px]">
-              <div className="absolute top-0 right-0 left-0 bottom-0 pointer-events-none bg-gradient-to-t from-slate-900/60 dark:from-[#0B0F17]/80 to-transparent z-10" />
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center opacity-30" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-stretch">
+            {/* Fridge Visual Preview (Left 7-columns) */}
+            <div className="lg:col-span-7 rounded-3xl glass-panel overflow-hidden relative min-h-[340px] md:min-h-[440px] flex flex-col justify-end">
+              <img
+                src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=1200&auto=format&fit=crop"
+                alt="Fridge interior"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
 
-              {/* Viewport UI header */}
-              <div className="flex justify-between items-center z-20">
-                <span className="text-[10px] font-bold tracking-widest text-accent font-mono bg-white dark:bg-[#0B0F17]/80 border border-accent/20 px-3 py-1 rounded-full uppercase shadow-sm">
-                  {t('liveViewport')}
-                </span>
-                <span className="text-xs text-white font-mono bg-black/40 px-2.5 py-1 rounded">
-                  ISO 400 | F/2.8
-                </span>
-              </div>
-
-              {/* Dynamic simulated bounding boxes overlay */}
-              <div className="absolute inset-0 z-20 pointer-events-none">
-                <AnimatePresence mode="popLayout">
-                  {scanStep === 0 && (
-                    <motion.div
-                      key="box-1"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute top-[20%] left-[25%] border border-accent rounded-lg p-2 flex flex-col bg-black/40"
-                    >
-                      <span className="text-[9px] font-bold text-accent font-mono">Organic Eggs 98%</span>
-                    </motion.div>
-                  )}
-                  {scanStep === 1 && (
-                    <motion.div
-                      key="box-2"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute bottom-[35%] left-[45%] border border-accent rounded-lg p-2 flex flex-col bg-black/40"
-                    >
-                      <span className="text-[9px] font-bold text-accent font-mono">Baby Spinach 95%</span>
-                    </motion.div>
-                  )}
-                  {scanStep === 2 && (
-                    <motion.div
-                      key="box-3"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute top-[45%] right-[20%] border border-accent rounded-lg p-2 flex flex-col bg-black/40"
-                    >
-                      <span className="text-[9px] font-bold text-accent font-mono">Whole Milk 92%</span>
-                    </motion.div>
-                  )}
-                  {scanStep === 3 && (
-                    <motion.div
-                      key="box-4"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute bottom-[20%] right-[35%] border border-accent rounded-lg p-2 flex flex-col bg-black/40"
-                    >
-                      <span className="text-[9px] font-bold text-accent font-mono">Cherry Tomatoes 89%</span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Scanning status banner */}
-              <div className="z-20 bg-white/95 dark:bg-background/90 border border-lightBorder dark:border-white/5 p-4 rounded-2xl flex items-center justify-between shadow-lg backdrop-blur-md mt-auto">
-                <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 rounded-full bg-accent animate-ping" />
-                  <span className="text-xs font-semibold tracking-wider uppercase font-mono text-lightText dark:text-white">
+              {/* Clean bottom action bar */}
+              <div className={`relative z-10 p-5 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${isRtl ? 'sm:flex-row-reverse text-right' : 'text-left'}`}>
+                <div>
+                  <p className="text-sm font-bold text-white">
                     {t('simulatingCamera')}
-                  </span>
+                  </p>
+                  <p className="text-xs text-zinc-300 mt-0.5">
+                    {t('gpuAcc')} · {t('latency')}
+                  </p>
                 </div>
                 <Link
                   to="/detect"
-                  className="px-4 py-2 bg-accent text-white hover:bg-emerald-600 text-xs font-bold rounded-lg transition-all"
+                  className="px-5 py-2.5 bg-accent text-white hover:bg-emerald-600 text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
                 >
                   {t('launchApp')}
                 </Link>
               </div>
             </div>
 
-            {/* Detected Entities Display (Right 5-columns) */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl glass-panel p-6 border-lightBorder dark:border-white/10 relative overflow-hidden">
+            {/* Detected Entities Display (Right 5-columns — Transparent on Page Bg with Hairline Dividers) */}
+            <div className={`lg:col-span-5 flex flex-col justify-between py-2 lg:px-2 relative ${isRtl ? 'text-right' : 'text-left'}`}>
               <div className="mb-6">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-semibold text-base text-lightText dark:text-white">{t('detectionTags')}</h3>
-                  <span className="text-[10px] font-mono text-accent">{t('confidenceThreshold')}</span>
+                <div className={`flex justify-between items-center gap-3 mb-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <h3 className="font-bold text-base text-white">{t('detectionTags')}</h3>
+                  <span className="text-xs font-medium text-accent">{t('confidenceThreshold')}</span>
                 </div>
-                <p className="text-lightMuted dark:text-darkMuted text-xs leading-relaxed">
+                <p className="text-darkMuted text-xs leading-relaxed">
                   {t('decodedListDesc')}
                 </p>
               </div>
 
-              {/* Scan List entries */}
-              <div className="space-y-3.5 mb-6">
-                {scanItems.map((item, idx) => {
-                  const isActive = scanStep === idx;
-                  return (
-                    <motion.div
-                      key={item.name}
-                      animate={{
-                        borderColor: isActive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(226, 232, 240, 0.5)',
-                        backgroundColor: isActive ? 'rgba(16, 185, 129, 0.04)' : 'rgba(255, 255, 255, 0.01)',
-                      }}
-                      transition={{ duration: 0.3 }}
-                      className="flex items-center justify-between p-3 rounded-xl border dark:border-white/5"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center border ${
-                          isActive ? 'border-accent bg-accent/15' : 'border-lightBorder dark:border-white/10 bg-slate-50 dark:bg-white/5'
-                        }`}>
-                          {idx === 0 && <span className="text-xs">🥚</span>}
-                          {idx === 1 && <span className="text-xs">🥬</span>}
-                          {idx === 2 && <span className="text-xs">🥛</span>}
-                          {idx === 3 && <span className="text-xs">🍅</span>}
-                        </div>
-                        <div>
-                          <p className={`text-xs font-semibold ${isActive ? 'text-accent' : 'text-lightText dark:text-white'}`}>{item.name}</p>
-                          <p className="text-[9px] text-lightMuted dark:text-darkMuted font-mono">{item.category}</p>
-                        </div>
+              {/* Scan List entries — Transparent with subtle horizontal divider lines */}
+              <div className="divide-y divide-white/10 border-t border-b border-white/10 mb-6">
+                {scanItems.map((item, idx) => (
+                  <div
+                    key={item.name}
+                    className={`flex items-center justify-between py-3.5 ${isRtl ? 'flex-row-reverse' : ''}`}
+                  >
+                    <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-lg leading-none select-none">
+                        {idx === 0 && '🥚'}
+                        {idx === 1 && '🥬'}
+                        {idx === 2 && '🥛'}
+                        {idx === 3 && '🍅'}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-white">{item.name}</p>
+                        <p className="text-[11px] text-darkMuted">{item.category}</p>
                       </div>
+                    </div>
 
-                      <div className="flex items-center space-x-3.5 font-mono">
-                        <div className="flex flex-col items-end">
-                          <span className={`text-xs font-bold ${isActive ? 'text-accent' : 'text-lightText dark:text-white'}`}>{item.confidence}</span>
-                        </div>
-                        {isActive ? (
-                          <div className="w-4 h-4 rounded-full bg-accent/25 border border-accent flex items-center justify-center animate-pulse">
-                            <Check className="w-2.5 h-2.5 text-accent" />
-                          </div>
-                        ) : (
-                          <div className="w-4 h-4 rounded-full bg-slate-100 dark:bg-white/5 border border-lightBorder dark:border-white/10 flex items-center justify-center">
-                            <Check className="w-2.5 h-2.5 text-lightMuted/30 dark:text-white/30" />
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  );
-                })}
+                    <div className={`flex items-center gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-xs font-bold text-white">{item.confidence}</span>
+                      <Check className="w-4 h-4 text-accent" />
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Hardware Stats badge */}
-              <div className="p-3.5 bg-slate-50 dark:bg-white/[0.02] border border-lightBorder dark:border-white/5 rounded-xl flex items-center justify-between text-[10px] font-mono text-lightMuted dark:text-darkMuted">
+              {/* Footer note */}
+              <div className={`flex items-center justify-between text-xs text-darkMuted ${isRtl ? 'flex-row-reverse' : ''}`}>
                 <span>{t('gpuAcc')}</span>
-                <span className="text-accent">{t('latency')}</span>
+                <span className="text-accent font-semibold">{t('latency')}</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* WORKFLOW TIMELINE */}
-        <section id="about" className="scroll-mt-28">
-          <div className="text-center max-w-xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-lightText dark:text-white mb-3">
-              {t('workflowTitle')}
-            </h2>
-            <p className="text-lightMuted dark:text-darkMuted text-xs">
-              {t('workflowDesc')}
-            </p>
+        {/* ABOUT THE SYSTEM — Editorial Split Layout (No Card Boxes) */}
+        <section id="about" className="scroll-mt-28 space-y-20">
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start ${isRtl ? 'text-right' : 'text-left'}`}>
+            {/* Left Narrative Column */}
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                {isRtl ? 'عن فريدجو' : 'About Fridgo'}
+              </p>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                {isRtl
+                  ? 'مبني لمطبخك الحقيقي، مش مجرد تطبيق وصفات تاني.'
+                  : 'Built for real kitchens, not just another recipe list.'}
+              </h2>
+              <p className="text-sm text-darkMuted leading-relaxed">
+                {isRtl
+                  ? 'معظمنا بيشتري خضار ومكونات وينساها في التلاجة لحد ما تبوظ، أو بيقف محتار يطبخ إيه بالموجود، أو بيتعب في حساب السعرات. فريدجو بيربط اللي جوه تلاجتك بوصفات عملية وحاسبة سعرات فورية في خطوات بسيطة.'
+                  : 'Most households throw away forgotten groceries every week, waste time wondering what to cook with leftover ingredients, and struggle to estimate calories. Fridgo connects what is already in your fridge to practical recipes and instant nutrition data.'}
+              </p>
+
+              <div className={`flex flex-wrap items-center gap-6 pt-2 ${isRtl ? 'justify-end' : 'justify-start'}`}>
+                <Link
+                  to="/detect"
+                  className={`inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-emerald-400 transition-colors ${isRtl ? 'flex-row-reverse' : ''}`}
+                >
+                  <span>{isRtl ? 'افتح مساحة العمل' : 'Open Workspace'}</span>
+                  <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                </Link>
+                <Link
+                  to="/nutrition"
+                  className={`inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-darkMuted transition-colors ${isRtl ? 'flex-row-reverse' : ''}`}
+                >
+                  <span>{isRtl ? 'جرّب حاسبة السعرات' : 'Explore Calories'}</span>
+                  <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Editorial Capabilities List (Hairline Dividers, Zero Cards) */}
+            <div className="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+              <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
+                <h3 className="sm:col-span-4 text-sm font-bold text-white">
+                  {isRtl ? 'فحص التلاجة بالصور' : 'Fridge Photo Scan'}
+                </h3>
+                <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'ارفع صورة لثلاجتك ليتم استخراج المكونات وتصنيفها مع الكميات التقريبية، مع إمكانية الإضافة والتعديل اليدوي في أي وقت.'
+                    : 'Upload a photo of your fridge to detect ingredients, categories, and quantities automatically, or edit your inventory manually anytime.'}
+                </p>
+              </div>
+
+              <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
+                <h3 className="sm:col-span-4 text-sm font-bold text-white">
+                  {isRtl ? 'وصفات بالموجود عندك' : 'Matched Recipes'}
+                </h3>
+                <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'اقتراحات وصفات مصممة على المكونات المتوفرة فعلاً عندك مع نسبة التطابق ووقت التحضير والسعرات لكل طبق.'
+                    : 'Practical dish suggestions ranked around what you already have, showing match percentage, prep time, and calories per dish.'}
+                </p>
+              </div>
+
+              <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
+                <h3 className="sm:col-span-4 text-sm font-bold text-white">
+                  {isRtl ? 'تعديلات الطبخ الفورية' : 'Cooking Guidance'}
+                </h3>
+                <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'مساعد محادثة يفهم الوصفة المختارة ومكوناتك، يقترح بدائل لأي مكون ناقص ويعدّل الكميات ويمشي معاك خطوة بخطوة.'
+                    : 'A recipe-aware chat assistant that suggests ingredient swaps, scales servings, and guides you through each step.'}
+                </p>
+              </div>
+
+              <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
+                <h3 className="sm:col-span-4 text-sm font-bold text-white">
+                  {isRtl ? 'السعرات والوجبات العالمية' : 'Calories & Dish Search'}
+                </h3>
+                <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'ابحث عن أي طعام لمعرفة السعرات والبروتين والكربوهيدرات والدهون، اجمع سعرات وجبتك بالكامل، أو استكشف وصفات عالمية.'
+                    : 'Look up calories and macros for any food, sum a full meal total in seconds, or browse global dishes with ingredients and video guides.'}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Interactive 3-Step Walkthrough */}
+          <div>
+            <div className="text-center max-w-xl mx-auto mb-10 md:mb-12">
+              <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2">
+                {t('workflowTitle')}
+              </h3>
+              <p className="text-darkMuted text-xs md:text-sm">
+                {t('workflowDesc')}
+              </p>
+            </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
             {/* Steps Timeline (Left 5-columns) */}
-            <div className="lg:col-span-5 flex flex-col space-y-4">
+            <div className="lg:col-span-5 flex flex-col space-y-3">
               {stepsData.map((step, idx) => {
                 const isActive = activeStep === idx;
                 return (
                   <button
                     key={step.title}
                     onClick={() => setActiveStep(idx)}
-                    className={`text-left p-5 rounded-2xl transition-all duration-300 border focus:outline-none cursor-pointer ${
+                    className={`p-5 rounded-2xl transition-all duration-300 focus:outline-none cursor-pointer ${
+                      isRtl ? 'text-right' : 'text-left'
+                    } ${
                       isActive
-                        ? 'bg-accent/5 border-accent shadow-sm'
-                        : 'border-transparent hover:bg-slate-100/50 dark:hover:bg-white/5 hover:border-lightBorder dark:hover:border-white/5 bg-transparent'
+                        ? 'bg-white dark:bg-[#18181B] shadow-sm'
+                        : 'hover:bg-slate-100/70 dark:hover:bg-[#121214] bg-transparent'
                     }`}
                   >
-                    <div className="flex items-center space-x-4">
-                      <div className={`p-2.5 rounded-xl border ${
-                        isActive ? 'border-accent bg-accent/15' : 'border-lightBorder dark:border-white/10 bg-slate-50 dark:bg-white/5'
-                      }`}>
+                    <div className={`flex items-center gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                      <div className="shrink-0">
                         {step.icon}
                       </div>
                       <div>
-                        <h4 className={`text-xs md:text-sm font-semibold ${isActive ? 'text-accent' : 'text-lightText dark:text-white'}`}>
+                        <h4 className={`text-sm font-bold ${isActive ? 'text-accent' : 'text-lightText dark:text-white'}`}>
                           {step.title}
                         </h4>
-                        <p className="text-[10px] text-lightMuted dark:text-darkMuted mt-1 hidden md:block">
+                        <p className="text-xs text-lightMuted dark:text-darkMuted mt-1 hidden md:block">
                           {t('clickPreview')}
                         </p>
                       </div>
@@ -417,81 +417,84 @@ export default function LandingPage() {
               })}
             </div>
 
-            {/* Showcase Visualizer Panel (Right 7-columns) */}
-            <div className="lg:col-span-7 glass-panel rounded-3xl p-6 border-lightBorder dark:border-white/10 min-h-[350px] flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute -top-12 -right-12 w-60 h-60 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-              
-              <div className="flex justify-between items-center mb-6">
-                <span className="text-[10px] font-mono font-bold tracking-widest text-accent uppercase bg-accent/10 px-3 py-1.5 rounded-full border border-accent/25">
+            {/* Showcase Preview Panel (Right 7-columns) */}
+            <div className="lg:col-span-7 glass-panel rounded-3xl p-6 md:p-8 min-h-[340px] flex flex-col justify-between relative overflow-hidden">
+              <div className={`flex justify-between items-center mb-6 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                <span className="text-xs font-bold text-accent">
                   {t('phaseVisualizer', { step: activeStep + 1 })}
                 </span>
-                <span className="text-xs text-lightMuted dark:text-darkMuted font-mono">active_node.bin</span>
+                <span className="text-xs text-lightMuted dark:text-darkMuted">
+                  {activeStep + 1} / 3
+                </span>
               </div>
 
               {/* Dynamic slide preview */}
-              <div className="flex-grow flex items-center justify-center p-4">
+              <div className="flex-grow flex items-center justify-center py-2">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeStep}
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.3 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.25 }}
                     className="w-full"
                   >
                     {activeStep === 0 && (
-                      <div className="glass-panel p-5 rounded-2xl border-lightBorder dark:border-white/5 bg-slate-50/20 dark:bg-white/[0.01] flex flex-col items-center text-center space-y-4">
-                        <div className="relative w-36 h-36 border border-dashed border-accent/40 rounded-full flex items-center justify-center animate-[spin_30s_linear_infinite]">
-                          <Scan className="w-12 h-12 text-accent" />
-                          {/* Pulsing rings */}
-                          <div className="absolute inset-2 border border-accent/20 rounded-full" />
-                          <div className="absolute inset-6 border border-accent/10 rounded-full" />
-                        </div>
-                        <h4 className="font-semibold text-lightText dark:text-white">Vision Boundary Map</h4>
-                        <p className="text-xs text-lightMuted dark:text-darkMuted max-w-sm">
-                          Using visual anchors, we detect spatial geometries to segregate clustered ingredients.
+                      <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#18181B] flex flex-col items-center text-center space-y-4">
+                        <Scan className="w-10 h-10 text-accent" />
+                        <h4 className="font-bold text-base text-lightText dark:text-white">
+                          {isRtl ? 'التعرف السريع على المكونات' : 'Quick Ingredient Recognition'}
+                        </h4>
+                        <p className="text-xs text-lightMuted dark:text-darkMuted max-w-md leading-relaxed">
+                          {isRtl
+                            ? 'ارفع صورة لثلاجتك ليتم استخراج المكونات المتاحة تلقائياً وتجهيزها لاقتراح الوصفات المناسبة.'
+                            : 'Upload a photo of your fridge to automatically identify available items and prepare them for recipe matching.'}
                         </p>
                       </div>
                     )}
 
                     {activeStep === 1 && (
-                      <div className="glass-panel p-5 rounded-2xl border-lightBorder dark:border-white/5 bg-slate-50/20 dark:bg-white/[0.01] flex flex-col space-y-4">
-                        <div className="flex justify-between items-center border-b border-lightBorder dark:border-white/5 pb-2.5">
-                          <span className="text-xs font-semibold text-lightText dark:text-white">Database Cataloging</span>
-                          <span className="text-[10px] font-mono text-emerald-500 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Catalog Success</span>
+                      <div className={`p-6 rounded-2xl bg-slate-50 dark:bg-[#18181B] flex flex-col space-y-4 ${isRtl ? 'text-right' : 'text-left'}`}>
+                        <div className={`flex justify-between items-center pb-3 border-b border-slate-200/70 dark:border-white/5 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                          <span className="text-sm font-bold text-lightText dark:text-white">
+                            {isRtl ? 'ملخص المخزون' : 'Inventory Summary'}
+                          </span>
+                          <span className="text-xs font-semibold text-emerald-500">
+                            {isRtl ? '4 عناصر جاهزة' : '4 items ready'}
+                          </span>
                         </div>
-                        <div className="space-y-2">
-                          <div className="flex justify-between items-center text-xs">
-                            <span className="text-lightMuted dark:text-darkMuted">Freshness Index:</span>
-                            <span className="text-emerald-500 font-mono">92/100 (Optimal)</span>
+                        <div className="space-y-3 text-xs">
+                          <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
+                            <span className="text-lightMuted dark:text-darkMuted">{isRtl ? 'حالة الطزاجة:' : 'Freshness status:'}</span>
+                            <span className="text-emerald-500 font-semibold">{isRtl ? 'ممتازة (92%)' : 'Optimal (92%)'}</span>
                           </div>
-                          <div className="flex justify-between items-center text-xs">
-                            <span className="text-lightMuted dark:text-darkMuted">Expiration Window:</span>
-                            <span className="text-lightText dark:text-white">Spinach - 4 days left</span>
+                          <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
+                            <span className="text-lightMuted dark:text-darkMuted">{isRtl ? 'الأقرب للاستخدام:' : 'Use soon:'}</span>
+                            <span className="text-lightText dark:text-white font-medium">{isRtl ? 'سبانخ طازجة — 4 أيام' : 'Baby Spinach — 4 days left'}</span>
                           </div>
-                          <div className="flex justify-between items-center text-xs">
-                            <span className="text-lightMuted dark:text-darkMuted">Estimated Savings:</span>
-                            <span className="text-accent font-bold font-mono">$18.50 / week</span>
+                          <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
+                            <span className="text-lightMuted dark:text-darkMuted">{isRtl ? 'التوفير المتوقع:' : 'Estimated savings:'}</span>
+                            <span className="text-accent font-bold">{isRtl ? 'تجنب هدر الطعام أسبوعياً' : 'Less weekly food waste'}</span>
                           </div>
                         </div>
                       </div>
                     )}
 
                     {activeStep === 2 && (
-                      <div className="glass-panel p-5 rounded-2xl border-lightBorder dark:border-white/5 bg-slate-50/20 dark:bg-white/[0.01] flex flex-col space-y-4">
-                        <div className="flex items-start space-x-3.5">
-                          <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-                            <ChefHat className="w-4 h-4 text-accent" />
-                          </div>
-                          <div className={`p-3 rounded-2xl bg-white dark:bg-white/5 border border-lightBorder dark:border-white/10 text-xs text-lightText dark:text-white leading-relaxed ${
-                            isRtl ? 'rounded-tr-none' : 'rounded-tl-none'
-                          }`}>
-                            "I have compiled a recipe: <strong>Truffled Spinach Scrambled Eggs</strong>. Let me know if you would like me to swap the Truffle Oil for standard butter, or scale down the ingredients."
+                      <div className={`p-6 rounded-2xl bg-slate-50 dark:bg-[#18181B] flex flex-col space-y-4 ${isRtl ? 'text-right' : 'text-left'}`}>
+                        <div className={`flex items-start gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                          <ChefHat className="w-5 h-5 text-accent shrink-0 mt-1" />
+                          <div className="p-3.5 rounded-2xl bg-white dark:bg-[#121214] text-xs text-lightText dark:text-white leading-relaxed">
+                            {isRtl
+                              ? 'اقترحت لك وصفة "بيض مخفوق بالسبانخ". أخبرني إذا كنت تريد استبدال أي مكون أو زيادة عدد الحصص.'
+                              : 'I matched "Spinach Scrambled Eggs" from your fridge items. Let me know if you want to swap an ingredient or adjust the servings.'}
                           </div>
                         </div>
-                        <div className="flex justify-end items-start space-x-3.5">
-                          <div className="p-3 rounded-2xl bg-accent/15 border border-accent/20 text-xs text-accent leading-relaxed">
-                            "Let's substitute butter and increase portions for 4 people instead."
+                        <div className={`flex ${isRtl ? 'justify-start' : 'justify-end'}`}>
+                          <div className="p-3.5 rounded-2xl bg-accent/15 text-xs text-accent font-medium leading-relaxed">
+                            {isRtl
+                              ? 'استبدل زيت الكمأة بالزبدة وزِد الكمية لتكفي 4 أشخاص.'
+                              : 'Swap truffle oil for butter and scale the recipe for 4 servings.'}
                           </div>
                         </div>
                       </div>
@@ -500,36 +503,37 @@ export default function LandingPage() {
                 </AnimatePresence>
               </div>
 
-              <p className="text-xs text-lightMuted dark:text-darkMuted text-center mt-4">
+              <p className="text-xs text-lightMuted dark:text-darkMuted text-center mt-5 leading-relaxed">
                 {stepsData[activeStep].description}
               </p>
             </div>
           </div>
+          </div>
         </section>
 
         {/* CHEF ENDORSEMENTS - Automatic Horizontal Infinite Marquee Carousel */}
-        <section className="py-8 bg-slate-50/50 dark:bg-white/[0.01] border-y border-slate-200 dark:border-white/5 overflow-hidden -mx-6">
+        <section className="py-8 bg-slate-50/50 dark:bg-[#0C0C0E] overflow-hidden -mx-6">
           <div className="max-w-7xl mx-auto w-full px-6 mb-10 text-center">
             <h2 className="text-3xl font-extrabold tracking-tight text-lightText dark:text-white mb-3">
               {t('chefEndorsements')}
             </h2>
-            <p className="text-lightMuted dark:text-darkMuted text-xs">
+            <p className="text-lightMuted dark:text-darkMuted text-xs md:text-sm">
               {t('chefEndorsementsDesc')}
             </p>
           </div>
 
-          <div className="relative w-full flex items-center">
+          <div dir="ltr" className="relative w-full flex items-center overflow-hidden">
             {/* Left & Right gradient masks for premium slider visual */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-lightBg dark:from-darkBg to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-lightBg dark:from-darkBg to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-darkBg to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-darkBg to-transparent z-10 pointer-events-none" />
 
             {/* Marquee Row Container */}
-            <div className="flex space-x-6 animate-marquee py-4">
+            <div className="flex gap-6 animate-marquee py-4">
               {/* Duplicate the array to allow continuous scroll looping */}
               {[...testimonials, ...testimonials].map((t, idx) => (
                 <div 
                   key={idx} 
-                  className={`w-[290px] md:w-[350px] p-6 rounded-2xl bg-white dark:bg-[#131A26]/40 shadow-sm border border-slate-100 dark:border-white/5 flex flex-col justify-between shrink-0 ${
+                  className={`w-[290px] md:w-[350px] p-6 rounded-2xl bg-white dark:bg-[#121214] shadow-sm flex flex-col justify-between shrink-0 ${
                     isRtl ? 'text-right' : 'text-left'
                   }`}
                 >
@@ -545,13 +549,16 @@ export default function LandingPage() {
                     </p>
                   </div>
 
-                  <div className={`flex items-center space-x-3 pt-4 border-t border-slate-150 dark:border-white/5 ${
-                    isRtl ? 'flex-row-reverse space-x-reverse' : ''
+                  <div className={`flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-white/5 ${
+                    isRtl ? 'flex-row-reverse' : ''
                   }`}>
-                    <img src={t.avatar} alt={t.name} className="w-8 h-8 rounded-full object-cover border border-accent/20" />
+                    <div
+                      aria-hidden="true"
+                      className={`w-9 h-9 rounded-full bg-gradient-to-br ${t.gradient} shrink-0`}
+                    />
                     <div>
                       <h4 className="text-xs font-bold text-lightText dark:text-white">{t.name}</h4>
-                      <p className="text-[9px] text-lightMuted dark:text-darkMuted font-medium">{t.role}</p>
+                      <p className="text-[11px] text-lightMuted dark:text-darkMuted font-medium">{t.role}</p>
                     </div>
                   </div>
                 </div>
