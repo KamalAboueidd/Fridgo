@@ -1,6 +1,22 @@
+<div align="center">
+
 # Fridgo
 
 ![Fridgo Preview](public/fridgo-preview.webp)
+
+**Smart Kitchen Workspace, Visual Fridge Scanner, and Real-Time Nutrition Explorer.**
+
+[![Live Platform](https://img.shields.io/badge/Live%20Platform-fridgo--beta.vercel.app-10B981?style=flat&logo=vercel&logoColor=white)](https://fridgo-beta.vercel.app)
+[![AI Engine](https://img.shields.io/badge/AI%20Engine-Gemini%203.5%20Flash%20Lite-4285F4?style=flat&logo=googlegemini&logoColor=white)](https://aistudio.google.com)
+[![Built With](https://img.shields.io/badge/Built%20With-React%2019%20%2B%20Vite%208-0EA5E9?style=flat&logo=react&logoColor=white)](https://react.dev)
+[![Nutrition API](https://img.shields.io/badge/Nutrition-OpenFoodFacts%20%2B%20TheMealDB-F97316?style=flat)](https://world.openfoodfacts.org)
+[![Access](https://img.shields.io/badge/Access-Zero%20Sign--Up-EAB308?style=flat)](https://fridgo-beta.vercel.app/detect)
+
+</div>
+
+---
+
+## Overview
 
 > Fridgo is a full-stack smart kitchen and nutrition web application designed to reduce household food waste, simplify daily meal decisions, and provide instant nutritional visibility. Users can scan refrigerator photos to catalog ingredients, generate matched recipes with calorie estimates, interact with a context-aware cooking assistant, and look up nutrition facts or product barcodes in real time.
 
@@ -10,9 +26,9 @@
 
 > Households routinely discard unused groceries due to forgotten inventory, spend unnecessary time deciding what to cook with leftover ingredients, and struggle to calculate accurate calorie and macronutrient totals across everyday meals. Most recipe applications assume users will shop for new ingredients rather than starting from what is already available in their refrigerator.
 
-### How Fridgo Addresses This
+### How Fridgo Solves It
 
-> Fridgo reverses the traditional recipe workflow by starting from existing inventory. A single photo upload or manual entry builds an active ingredient catalog that drives matched recipe recommendations, real-time ingredient substitution guidance, and live calorie aggregation without requiring account registration or complex setup.
+> Fridgo reverses the traditional recipe workflow by starting from existing inventory. A single photo upload or manual entry builds an active ingredient catalog that drives matched recipe recommendations, real-time ingredient substitution guidance, and live calorie aggregation without requiring account registration.
 
 ---
 
@@ -42,18 +58,22 @@
 
 ## Tech Stack
 
-> Fridgo is engineered with a modern React frontend paired with lightweight Node.js serverless API routes that run identically during local Vite development and on Vercel production deployments without requiring a separate backend server.
+> Fridgo pairs a modern React frontend with lightweight Node.js serverless API routes that run identically during local Vite development and on Vercel production deployments without requiring a separate backend server.
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| Frontend Framework | React 19, Vite 8 | Fast component rendering, bundling, and local API middleware |
-| State Management | Redux Toolkit, React Redux | Centralized state for inventory, recipes, and chat history |
-| Routing | React Router v7 | Client-side navigation across `/`, `/detect`, `/nutrition`, and `404` |
-| Styling & Motion | Tailwind CSS v3, Framer Motion, Lucide React | Utility-first dark UI, responsive layouts, and subtle transitions |
-| AI Vision & Chat | Google Gemini API (`gemini-3.5-flash-lite`) | Structured ingredient detection, recipe generation, and culinary chat |
-| Nutrition & Barcode Data | OpenFoodFacts Public API | Free food search and barcode calorie/macro lookup (no API key) |
-| Global Recipes & Media | TheMealDB Public API | Free dish search, random meal discovery, and verified food imagery |
-| Deployment | Vercel Serverless Functions & SPA Rewrites | Unified frontend hosting, `/api/*` execution, and clean SPA routing |
+![React](https://img.shields.io/badge/React%2019-18181B?style=flat&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite%208-18181B?style=flat&logo=vite&logoColor=646CFF)
+![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-18181B?style=flat&logo=redux&logoColor=764ABC)
+![React Router](https://img.shields.io/badge/React%20Router%20v7-18181B?style=flat&logo=reactrouter&logoColor=CA4245)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-18181B?style=flat&logo=tailwindcss&logoColor=06B6D4)
+![Framer Motion](https://img.shields.io/badge/Framer%20Motion-18181B?style=flat&logo=framer&logoColor=FFFFFF)
+![Gemini API](https://img.shields.io/badge/Google%20Gemini%20API-18181B?style=flat&logo=googlegemini&logoColor=4285F4)
+![Vercel](https://img.shields.io/badge/Vercel%20Serverless-18181B?style=flat&logo=vercel&logoColor=FFFFFF)
+
+- **Frontend:** React 19, Vite 8, React Router v7, Redux Toolkit
+- **Styling & Animation:** Tailwind CSS v3, Framer Motion, Lucide React
+- **AI Vision & Culinary Chat:** Google Gemini API (`gemini-3.5-flash-lite`)
+- **Free Public Data APIs:** OpenFoodFacts (food search & barcode lookup) and TheMealDB (global dishes & imagery)
+- **Hosting & Serverless Runtime:** Vercel Functions (`/api/*`) with SPA fallback rewrites (`vercel.json`)
 
 ---
 
@@ -74,14 +94,20 @@ Browser (React + Redux Toolkit)
 
 ## API Reference
 
-> Every endpoint accepts and returns standard JSON and is available both locally under `http://localhost:5173/api/*` and in production on Vercel.
+> Every endpoint accepts and returns standard JSON and runs identically under `http://localhost:5173/api/*` locally and on Vercel in production.
 
-| Endpoint | Method | Request Payload / Query | Description |
-| :--- | :--- | :--- | :--- |
-| `/api/detect` | `POST` | `{ imageBase64, mimeType }` | Analyzes a fridge photo and returns structured ingredients with categories, quantities, and confidence scores. |
-| `/api/recipes` | `POST` | `{ ingredients: string[], language }` | Generates 4 matched recipes with calories, prep time, steps, and real food photos. |
-| `/api/chat` | `POST` | `{ message, recipe, available_ingredients, history, language }` | Returns contextual cooking guidance, ingredient swaps, and step instructions. |
-| `/api/nutrition` | `GET` | `?mode=food|meals|random-meal&q=<term-or-barcode>` | Looks up calories/macros by food name or barcode (OpenFoodFacts), or searches/fetches random global dishes (TheMealDB). |
+- **`POST /api/detect`**
+  - Payload: `{ imageBase64, mimeType }`
+  - Analyzes a fridge photo and returns structured ingredients with categories, quantities, and confidence scores.
+- **`POST /api/recipes`**
+  - Payload: `{ ingredients: string[], language }`
+  - Generates 4 matched recipes with calories, prep time, steps, and real food imagery.
+- **`POST /api/chat`**
+  - Payload: `{ message, recipe, available_ingredients, history, language }`
+  - Returns contextual cooking guidance, ingredient swaps, and step-by-step instructions.
+- **`GET /api/nutrition`**
+  - Query: `?mode=food|meals|random-meal&q=<term-or-barcode>`
+  - Looks up calories and macros by food name or 8 to 14 digit barcode via OpenFoodFacts, or searches/fetches random global dishes via TheMealDB.
 
 ---
 
@@ -98,6 +124,7 @@ Fridgo/
 │   ├── chat.js                # Culinary assistant chat endpoint
 │   └── nutrition.js           # OpenFoodFacts (food/barcode) & TheMealDB proxy
 ├── public/
+│   ├── fridgo-preview.webp
 │   ├── fridge_hero_editorial.jpg
 │   ├── logo.png
 │   └── favicon.svg
