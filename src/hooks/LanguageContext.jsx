@@ -26,20 +26,19 @@ const translations = {
     termsOfService: "Terms of Service",
 
     // Landing Hero
-    aiVisionActive: "AI VISION V2.0 ACTIVE",
     heroTitlePart1: "Your Fridge,",
-    heroTitlePart2: "Decoded by AI.",
-    heroSubtitle: "Minimize grocery waste. Capture an image of your inventory, detect items with high-performance vision models, and render tailored recipes instantly.",
-    getStarted: "Get Started",
-    viewDemo: "View Demo",
+    heroTitlePart2: "Organized for Every Meal.",
+    heroSubtitle: "Minimize grocery waste. Upload a photo of your fridge, catalog ingredients with visual photos, get matched recipes, and check calories or barcodes in seconds.",
+    getStarted: "Open Workspace",
+    viewDemo: "Explore Calories",
 
     // Value Propositions
-    instantScanTitle: "Instant Scan",
-    instantScanDesc: "Scan multiple ingredients in seconds with high-confidence neural object matching.",
-    smartRecipesTitle: "Smart Recipes",
-    smartRecipesDesc: "Unlock optimized dish menus using only what you have, saving unnecessary grocery trips.",
-    zeroWasteTitle: "Zero Food Waste",
-    zeroWasteDesc: "Catalog expire windows. Receive cooking prompts for items nearing expiration.",
+    instantScanTitle: "Instant Fridge Scan",
+    instantScanDesc: "Upload a photo of your fridge to catalog ingredients, quantities, and photos in seconds.",
+    smartRecipesTitle: "Matched Recipes & Guide",
+    smartRecipesDesc: "Get dishes built around what you already have, with a cooking assistant for swaps and steps.",
+    zeroWasteTitle: "Meal Picks & Calories",
+    zeroWasteDesc: "Get meal recommendations by time and mood, look up food macros, or scan product barcodes.",
 
     // Live Viewport Demo
     realtimeVisionTitle: "Ingredient Detection Preview",
@@ -71,7 +70,7 @@ const translations = {
 
     // FAQ
     faqTitle: "Frequently Asked Questions",
-    faqDesc: "Clear answers to core questions about vision speed and privacy boundaries.",
+    faqDesc: "Clear answers about fridge scanning, nutrition lookup, and how Fridgo works.",
 
     // Auth
     signinTitle: "Sign In",
@@ -136,21 +135,21 @@ const translations = {
 
     // FAQ Details
     faqQ1: "How does Fridgo scan ingredients?",
-    faqA1: "Fridgo uses a highly specialized computer vision model. When you upload a photo, it locates ingredient boundaries and calculates confidence matches against thousands of grocery classes.",
-    faqQ2: "Does it work with packaged or canned food?",
-    faqA2: "Yes! Our visual models detect both fresh produce and branded packages/cans, reading labels and shapes to verify ingredient names.",
+    faqA1: "Upload a photo of your fridge or groceries in the workspace. Fridgo identifies visible food items, organizes them by category and quantity, and pairs each item with an ingredient photo.",
+    faqQ2: "Can I check calories and packaged product barcodes?",
+    faqA2: "Yes. Open the Nutrition page to search any food name or enter an 8 to 14 digit product barcode to inspect calories per 100g, protein, carbs, fat, and Nutri-Score, and add items to a live meal calculator.",
     faqQ3: "What happens to the images I upload?",
-    faqA3: "Fridgo is privacy-first. Visual scans are processed in-memory for immediate object extraction and are immediately discarded. No visual files are persisted on servers.",
-    faqQ4: "Can I swap suggested ingredients in recipes?",
-    faqA4: "Absolutely. Our conversational AI assistant is built for dynamic recipe modifications. Ask the chat box to swap milk, scale portions, or bypass steps, and it adapts instantly.",
+    faqA3: "Fridgo is privacy-first. Images are resized in your browser and processed in-memory only to extract ingredients, without requiring an account or storing your photos.",
+    faqQ4: "Can I get meal ideas based on my time and mood?",
+    faqA4: "Yes. In Meal Picks, choose whether it is breakfast, lunch, dinner, or a snack, whether you are cooking at home or eating out, and your mood or activity—Fridgo recommends tailored meals with calories, macros, and steps.",
 
     // Footer Details
-    footerTagline: "Deciphering ingredients, minimizing culinary waste. Powered by advanced AI.",
+    footerTagline: "Turn what is in your fridge into practical meals, track calories, and reduce daily food waste.",
     footerProducts: "Products",
     footerResources: "Resources",
-    footerFeatures: "AI Vision Scanner",
-    footerChat: "Interactive Assistant",
-    footerRecipes: "Recipe Engine",
+    footerFeatures: "Fridge Scanner",
+    footerChat: "Cooking Assistant",
+    footerRecipes: "Matched Recipes",
     footerPortions: "Dynamic Scaling",
     footerAPIDocs: "API Reference",
     footerSupport: "Support Center"
@@ -173,20 +172,19 @@ const translations = {
     termsOfService: "شروط الخدمة",
 
     // Landing Hero
-    aiVisionActive: "رؤية الذكاء الاصطناعي V2.0 نشطة",
     heroTitlePart1: "ثلاجتك،",
-    heroTitlePart2: "مفككة الرموز بالذكاء الاصطناعي.",
-    heroSubtitle: "تخلص من هدر الطعام. التقط صورة لمحتويات ثلاجتك، واكتشف المكونات فورياً بموديلات رؤية حاسوبية ذكية، واحصل على وصفات طبخ مخصصة في ثوانٍ.",
-    getStarted: "ابدأ الآن",
-    viewDemo: "عرض تجريبي",
+    heroTitlePart2: "مرتبة لكل وجبة.",
+    heroSubtitle: "قلل هدر الطعام. ارفع صورة لثلاجتك، نظّم مكوناتك، احصل على وصفات تناسب الموجود عندك، واحسب السعرات أو ابحث بالباركود في ثوانٍ.",
+    getStarted: "افتح مساحة العمل",
+    viewDemo: "حاسبة السعرات",
 
     // Value Propositions
-    instantScanTitle: "فحص فوري",
-    instantScanDesc: "افحص العديد من المكونات في ثوانٍ معدودة بمطابقة دقيقة تعتمد على الشبكات العصبية.",
-    smartRecipesTitle: "وصفات ذكية",
-    smartRecipesDesc: "احصل على وصفات طبخ مثالية باستخدام ما تملكه فقط ووفر عناء الذهاب للتسوق.",
-    zeroWasteTitle: "بدون هدر طعام",
-    zeroWasteDesc: "تتبع تواريخ الصلاحية واحصل على تنبيهات طبخ للمكونات القريبة من الانتهاء.",
+    instantScanTitle: "فحص فوري للثلاجة",
+    instantScanDesc: "ارفع صورة لثلاجتك لاستخراج المكونات والكميات وتصنيفها بصور واضحة في ثوانٍ.",
+    smartRecipesTitle: "وصفات ومساعد طبخ",
+    smartRecipesDesc: "احصل على وصفات من الموجود عندك فعلاً مع مساعد لتبديل المكونات وتعديل الحصص.",
+    zeroWasteTitle: "ترشيحات وسعرات حرارية",
+    zeroWasteDesc: "ترشيحات وجبات حسب وقتك ومزاجك، مع حاسبة سعرات وبحث مباشر بالباركود.",
 
     // Live Viewport Demo
     realtimeVisionTitle: "معاينة اكتشاف المكونات",
@@ -218,7 +216,7 @@ const translations = {
 
     // FAQ
     faqTitle: "الأسئلة الشائعة",
-    faqDesc: "إجابات واضحة عن الأسئلة الشائعة حول سرعة الفحص وحدود الخصوصية.",
+    faqDesc: "إجابات واضحة حول فحص الثلاجة، حاسبة السعرات، وطريقة عمل فريدجو.",
 
     // Auth
     signinTitle: "تسجيل الدخول",
@@ -283,20 +281,20 @@ const translations = {
 
     // FAQ Details
     faqQ1: "كيف يقوم فريدجو بفحص المكونات؟",
-    faqA1: "يستخدم فريدجو نموذج رؤية حاسوبية متخصص. عند رفع صورة، يحدد حدود المكونات ويحسب تطابق الثقة مع آلاف الفئات الغذائية.",
-    faqQ2: "هل يعمل التطبيق مع الأطعمة المعلبة أو المعبأة؟",
-    faqA2: "نعم! تكتشف نماذجنا البصرية كل من المنتجات الطازجة والعبوات/العلب ذات العلامات التجارية، وتقرأ الملصقات والأشكال للتحقق من أسماء المكونات.",
+    faqA1: "ارفع صورة لثلاجتك أو مكوناتك في مساحة العمل، وسيقوم فريدجو باستخراج المكونات الظاهرة وتنظيمها حسب التصنيف والكمية مع صورة لكل مكون.",
+    faqQ2: "هل يمكنني معرفة السعرات والبحث بالباركود؟",
+    faqA2: "نعم. من صفحة السعرات يمكنك البحث باسم أي طعام أو إدخال رقم باركود (8 إلى 14 رقم) لمعرفة السعرات والبروتين والكربوهيدرات والدهون وتجميع سعرات وجبتك بالكامل.",
     faqQ3: "ماذا يحدث للصور التي أقوم برفعها؟",
-    faqA3: "خصوصيتك هي أولويتنا. تتم معالجة الصور المرفوعة في الذاكرة المؤقتة لاستخراج المكونات فوراً وتُحذف مباشرة بعدها، ولا يتم حفظ أي ملفات صور على خوادمنا.",
-    faqQ4: "هل يمكنني استبدال المكونات المقترحة في الوصفات؟",
-    faqA4: "بالتأكيد. تم بناء مساعدنا الذكي ليتيح لك تعديل الوصفات ديناميكياً. اسأله استبدال الحليب، أو تغيير حجم الحصص، أو تجاوز خطوات معينة، وسيتكيف فوراً.",
+    faqA3: "خصوصيتك أولوية. يتم ضغط الصور في متصفحك ومعالجتها في الذاكرة فقط لاستخراج المكونات دون الحاجة لتسجيل دخول أو حفظ الصور.",
+    faqQ4: "هل يمكنني الحصول على ترشيحات وجبات حسب وقتي ومزاجي؟",
+    faqA4: "بالتأكيد. في قسم ترشيحات لك، اختر وقت الوجبة (فطار، غداء، عشاء)، وهل ستطبخ في البيت أم ستأكل بالخارج، واكتب حالتك أو نشاطك لتحصل على ترشيحات دقيقة بالسعرات والخطوات.",
 
     // Footer Details
-    footerTagline: "فك رموز المقادير، وتقليل الهدر الغذائي. مدعوم بالذكاء الاصطناعي المتقدم.",
+    footerTagline: "حوّل ما في ثلاجتك إلى وجبات عملية، وتابع سعراتك، وقلل هدر الطعام يومياً.",
     footerProducts: "المنتجات",
     footerResources: "الموارد",
-    footerFeatures: "ماسح الرؤية الذكي",
-    footerChat: "المساعد التفاعلي",
+    footerFeatures: "ماسح الثلاجة",
+    footerChat: "مساعد الطبخ",
     footerRecipes: "محرك الوصفات",
     footerPortions: "تعديل الحصص الديناميكي",
     footerAPIDocs: "توثيق الـ API",

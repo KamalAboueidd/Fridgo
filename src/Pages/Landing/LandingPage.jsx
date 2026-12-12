@@ -362,13 +362,86 @@ export default function LandingPage() {
 
               <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
                 <h3 className="sm:col-span-4 text-sm font-bold text-white">
-                  {isRtl ? 'السعرات والوجبات العالمية' : 'Calories & Dish Search'}
+                  {isRtl ? 'ترشيحات وجبات حسب وضعك' : 'Context Meal Picks'}
                 </h3>
                 <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
                   {isRtl
-                    ? 'ابحث عن أي طعام لمعرفة السعرات والبروتين والكربوهيدرات والدهون، اجمع سعرات وجبتك بالكامل، أو استكشف وصفات عالمية.'
-                    : 'Look up calories and macros for any food, sum a full meal total in seconds, or browse global dishes with ingredients and video guides.'}
+                    ? 'اختر وقت الوجبة (فطار، غداء، عشاء)، وهل هتطبخ في البيت أم هتاكل بره، ومزاجك أو نشاطك الحالي — لتحصل على ترشيحات مخصصة بالسعرات والماكروز.'
+                    : 'Choose your meal time, whether you are cooking at home or eating out, and your mood or activity to get tailored dishes with calories and macros.'}
                 </p>
+              </div>
+
+              <div className={`py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline ${isRtl ? 'text-right' : 'text-left'}`}>
+                <h3 className="sm:col-span-4 text-sm font-bold text-white">
+                  {isRtl ? 'السعرات، الباركود، والوجبات' : 'Calories, Barcodes & Dishes'}
+                </h3>
+                <p className="sm:col-span-8 text-xs text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'ابحث باسم أي طعام أو رقم باركود لمعرفة السعرات والبروتين والكربوهيدرات والدهون، اجمع سعرات وجبتك بالكامل، أو استكشف وصفات عالمية.'
+                    : 'Search any food name or 8–14 digit barcode for calories and macros, sum a full meal total in seconds, or explore global dishes with video guides.'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Minimal Nutrition & Meal Picks Showcase */}
+          <div className="border-t border-white/10 pt-16">
+            <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center ${isRtl ? 'text-right' : 'text-left'}`}>
+              <div className="lg:col-span-5 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                  {isRtl ? 'السعرات والترشيحات' : 'Nutrition & Meal Picks'}
+                </p>
+                <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                  {isRtl
+                    ? 'كل وجبة ليها حسابها، سواء في البيت أو بره.'
+                    : 'Every meal accounted for, at home or eating out.'}
+                </h3>
+                <p className="text-xs md:text-sm text-darkMuted leading-relaxed">
+                  {isRtl
+                    ? 'سواء بتجهز فطار سريع، راجع من الجيم، أو بتطلب أكل بره، صفحة السعرات بترشح لك وجبات مناسبة لوقتك وتخليك تفحص سعرات أي منتج أو باركود قبل ما تاكله.'
+                    : 'Whether you are making a quick breakfast, recovering post-workout, or eating out, the Nutrition Explorer recommends dishes for your exact moment and lets you verify calories or product barcodes before you eat.'}
+                </p>
+                <div className={`pt-2 flex flex-wrap gap-5 ${isRtl ? 'justify-end' : 'justify-start'}`}>
+                  <Link
+                    to="/nutrition"
+                    className={`inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-emerald-400 transition-colors ${isRtl ? 'flex-row-reverse' : ''}`}
+                  >
+                    <span>{isRtl ? 'افتح حاسبة السعرات والترشيحات' : 'Open Nutrition Explorer'}</span>
+                    <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Clean Typographic Nutrition Strip (No noisy cards) */}
+              <div className="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+                <div className={`py-4 flex items-center justify-between gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <div>
+                    <p className="text-xs font-bold text-white">{isRtl ? 'ترشيحات حسب الوقت والمزاج' : 'Context Meal Picks'}</p>
+                    <p className="text-[11px] text-darkMuted mt-0.5">{isRtl ? 'فطار · غداء · عشاء · سناك — في البيت أو بره' : 'Breakfast, lunch, dinner, or snack — at home or eating out'}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-accent shrink-0">/nutrition</span>
+                </div>
+                <div className={`py-4 flex items-center justify-between gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <div>
+                    <p className="text-xs font-bold text-white">{isRtl ? 'البحث بالاسم أو الباركود' : 'Food & Barcode Lookup'}</p>
+                    <p className="text-[11px] text-darkMuted mt-0.5">{isRtl ? 'السعرات، البروتين، الكربوهيدرات، الدهون، وتقييم Nutri-Score' : 'Calories per 100g, protein, carbs, fat, and Nutri-Score'}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-white shrink-0">OpenFoodFacts</span>
+                </div>
+                <div className={`py-4 flex items-center justify-between gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <div>
+                    <p className="text-xs font-bold text-white">{isRtl ? 'حاسبة سعرات الوجبة' : 'Live Meal Calculator'}</p>
+                    <p className="text-[11px] text-darkMuted mt-0.5">{isRtl ? 'اجمع سعرات أكتر من عنصر أو أضفه مباشرة لثلاجتك' : 'Sum multiple items or send any food straight to your fridge'}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-white shrink-0">Real-Time</span>
+                </div>
+                <div className={`py-4 flex items-center justify-between gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <div>
+                    <p className="text-xs font-bold text-white">{isRtl ? 'مستكشف الوجبات العالمية' : 'Global Dish Explorer'}</p>
+                    <p className="text-[11px] text-darkMuted mt-0.5">{isRtl ? 'مكونات، خطوات تحضير، وفيديوهات شرح لأطباق عالمية' : 'Ingredients, preparation steps, and video tutorials'}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-white shrink-0">TheMealDB</span>
+                </div>
               </div>
             </div>
           </div>
