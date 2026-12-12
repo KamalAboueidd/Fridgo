@@ -27,8 +27,43 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, meals });
     }
 
-    // Default: OpenFoodFacts free search for food calories & macros (no key required)
+    // Default: OpenFoodFacts free search OR direct barcode lookup (no key required)
     const searchTerm = query || 'chicken breast';
+    const isBarcode = /^\d{8,14}$/.test(searchTerm);
+
+    if (isBarcode) {
+      const barcodeRes = await fetch(
+        `https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(searchTerm)}.json`,
+        { headers: { 'User-Agent': 'FridgoPortfolioApp/1.0' } }
+      );
+      if (!barcodeRes.ok) throw new Error(`OpenFoodFacts barcode error (${barcodeRes.status})`);
+      const barcodeData = await barcodeRes.json();
+      const p = barcodeData?.status === 1 ? barcodeData.product : null;
+      if (!p) {
+        return res.status(200).json({ success: true, items: [] });
+      }
+      const n = p.nutriments || {};
+      return res.status(200).json({
+        success: true,
+        items: [
+          {
+            id: p.code || searchTerm,
+            name: (p.product_name || `Product ${searchTerm}`).trim(),
+            brand: (p.brands || '').split(',')[0].trim() || 'Packaged Product',
+            image: p.image_front_small_url || null,
+            serving: p.serving_size || '100g',
+            nutriScore: p.nutriscore_grade ? String(p.nutriscore_grade).toUpperCase() : null,
+            kcal: Math.round(Number(n['energy-kcal_100g'] ?? n['energy-kcal'] ?? 0)),
+            protein: Number(Number(n.proteins_100g ?? n.proteins ?? 0).toFixed(1)),
+            carbs: Number(Number(n.carbohydrates_100g ?? n.carbohydrates ?? 0).toFixed(1)),
+            fat: Number(Number(n.fat_100g ?? n.fat ?? 0).toFixed(1)),
+            fiber: Number(Number(n.fiber_100g ?? n.fiber ?? 0).toFixed(1)),
+            sugar: Number(Number(n.sugars_100g ?? n.sugars ?? 0).toFixed(1)),
+          },
+        ],
+      });
+    }
+
     const offUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
       searchTerm
     )}&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,brands,image_front_small_url,nutriments,nutriscore_grade,serving_size`;

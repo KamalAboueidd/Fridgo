@@ -7,14 +7,14 @@ import { getApiUrl } from '../../utils/api';
 import { Search, Flame, Plus, Check, Shuffle, Trash2, ExternalLink, X } from 'lucide-react';
 
 const QUICK_FOODS = [
-  'Chicken Breast',
-  'Eggs',
-  'Oats',
-  'Avocado',
-  'Greek Yogurt',
-  'Banana',
-  'Salmon',
-  'Rice',
+  { label: 'Chicken Breast', query: 'Chicken Breast' },
+  { label: 'Eggs', query: 'Eggs' },
+  { label: 'Oats', query: 'Oats' },
+  { label: 'Avocado', query: 'Avocado' },
+  { label: 'Greek Yogurt', query: 'Greek Yogurt' },
+  { label: 'Banana', query: 'Banana' },
+  { label: 'Barcode: Barilla Pasta', query: '8076800195057' },
+  { label: 'Barcode: Nutella', query: '3017620422003' },
 ];
 
 const QUICK_MEALS = [
@@ -201,7 +201,7 @@ export default function NutritionPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   activeTab === 'calories'
-                    ? (isRtl ? 'ابحث عن أي طعام (مثال: Chicken, Oats, Avocado)...' : 'Search any food (e.g. Chicken Breast, Oats, Avocado)...')
+                    ? (isRtl ? 'ابحث باسم طعام أو رقم باركود (مثال: Oats أو 3017620422003)...' : 'Search any food name or barcode (e.g. Oats or 3017620422003)...')
                     : (isRtl ? 'ابحث عن أي وجبة (مثال: Pasta, Salmon, Curry)...' : 'Search any dish (e.g. Pasta, Salmon, Curry)...')
                 }
                 className={`w-full bg-slate-100 dark:bg-[#18181B] rounded-xl py-3 text-xs text-lightText dark:text-white placeholder-lightMuted dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-accent ${
@@ -233,20 +233,33 @@ export default function NutritionPage() {
 
           {/* Quick Suggestions */}
           <div className={`flex flex-wrap gap-2 ${isRtl ? 'justify-end' : 'justify-start'}`}>
-            {(activeTab === 'calories' ? QUICK_FOODS : QUICK_MEALS).map((chip) => (
-              <button
-                key={chip}
-                type="button"
-                onClick={() => {
-                  setQuery(chip);
-                  if (activeTab === 'calories') fetchFoods(chip);
-                  else fetchMeals(chip);
-                }}
-                className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#18181B] hover:text-accent text-[11px] font-semibold text-lightMuted dark:text-darkMuted transition-colors cursor-pointer"
-              >
-                {chip}
-              </button>
-            ))}
+            {activeTab === 'calories'
+              ? QUICK_FOODS.map((chip) => (
+                  <button
+                    key={chip.query}
+                    type="button"
+                    onClick={() => {
+                      setQuery(chip.query);
+                      fetchFoods(chip.query);
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#18181B] hover:text-accent text-[11px] font-semibold text-lightMuted dark:text-darkMuted transition-colors cursor-pointer"
+                  >
+                    {chip.label}
+                  </button>
+                ))
+              : QUICK_MEALS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => {
+                      setQuery(chip);
+                      fetchMeals(chip);
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#18181B] hover:text-accent text-[11px] font-semibold text-lightMuted dark:text-darkMuted transition-colors cursor-pointer"
+                  >
+                    {chip}
+                  </button>
+                ))}
           </div>
         </div>
 
