@@ -31,7 +31,6 @@ export default function DetectPage() {
   }, [language]);
 
   const { items: inventory } = useSelector((state) => state.inventory);
-  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   const [mobileTab, setMobileTab] = useState(1); // 1 = Scanner/Inventory, 2 = Recipes, 3 = Assistant
   const [uploadedImage, setUploadedImage] = useState(null);

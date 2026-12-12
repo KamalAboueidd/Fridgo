@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../store/authSlice';
-import { loadUserInventory } from '../store/inventorySlice';
-import { loadUserChat } from '../store/chatSlice';
 import { useLanguage } from '../hooks/LanguageContext';
 import { Menu, X, Globe, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,24 +7,14 @@ import logoImg from '../assets/logo.PNG';
 
 export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [navVisible, setNavVisible] = useState(true);
 
-  const { isAuthenticated, user } = useSelector((state) => state.auth);
   const { language, setLanguage, t, isRtl } = useLanguage();
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-
-  const handleLogout = () => {
-    dispatch(logout());
-    dispatch(loadUserInventory());
-    dispatch(loadUserChat());
-    navigate('/');
-  };
 
   const navLinks = [
     { name: t('home'), path: '/' },
@@ -85,115 +71,6 @@ export default function Layout({ children }) {
       setMobileMenuOpen(false);
     }
   };
-
-  const mockUser = {
-    name: language === 'en' ? 'Ahmad' : 'أحمد',
-    email: 'ahmad@fridgo.com',
-    avatar: '/neutral_avatar.png',
-    role: language === 'en' ? 'Pro Chef' : 'شيف محترف',
-    location: language === 'en' ? 'Cairo, Egypt' : 'القاهرة، مصر',
-    status: language === 'en' ? 'Online Now' : 'نشط الآن'
-  };
-
-  const activeUser = isAuthenticated ? {
-    name: user?.name || user?.email.split('@')[0],
-    email: user?.email,
-    avatar: '/neutral_avatar.png',
-    role: language === 'en' ? 'Pro Chef' : 'شيف محترف',
-    location: language === 'en' ? 'Cairo, Egypt' : 'القاهرة، مصر',
-    status: language === 'en' ? 'Online Now' : 'نشط الآن'
-  } : mockUser;
-
-  const renderUserMenu = () => (
-    <div 
-      className="relative flex flex-col items-center justify-center cursor-pointer"
-      onMouseEnter={() => setUserMenuOpen(true)}
-      onMouseLeave={() => setUserMenuOpen(false)}
-      onClick={() => setUserMenuOpen(!userMenuOpen)}
-    >
-      <div className="relative">
-        <img 
-          src={activeUser.avatar} 
-          alt={activeUser.name}
-          className="w-8 h-8 rounded-full border border-accent object-cover animate-fade-in" 
-        />
-        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border border-white dark:border-darkBg rounded-full"></span>
-      </div>
-      <span className="text-[9px] font-extrabold text-lightMuted dark:text-darkMuted mt-0.5 tracking-wide max-w-[60px] truncate">
-        {activeUser.name}
-      </span>
-      
-      <AnimatePresence>
-        {userMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className={`absolute top-full mt-2.5 z-50 w-64 glass-panel bg-white/95 dark:bg-[#121214]/95 rounded-2xl p-4 shadow-xl text-left ${
-              isRtl ? 'right-auto -left-4 md:-left-16 text-right' : '-right-4 md:-right-16 text-left'
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className={`absolute -top-1.5 w-3 h-3 bg-white dark:bg-[#121214] rotate-45 ${
-              isRtl ? 'left-8 md:left-20' : 'right-8 md:right-20'
-            }`}></div>
-            
-            <div className={`flex items-center gap-3.5 mb-4 ${isRtl ? 'flex-row-reverse text-right' : 'text-left'}`}>
-              <img 
-                src={activeUser.avatar} 
-                alt={activeUser.name} 
-                className="w-12 h-12 rounded-full border border-accent object-cover"
-              />
-              <div className="flex flex-col min-w-0">
-                <span className="text-xs font-extrabold text-lightText dark:text-white truncate">
-                  {activeUser.name}
-                </span>
-                <span className="text-[10px] text-lightMuted dark:text-darkMuted truncate">
-                  {activeUser.email}
-                </span>
-              </div>
-            </div>
-            
-            <div className="space-y-2.5 border-t border-slate-100 dark:border-white/5 pt-3.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
-              <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <span>{isRtl ? 'الحالة:' : 'Status:'}</span>
-                <span className="flex items-center gap-1.5 font-bold text-emerald-500">
-                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                  {activeUser.status}
-                </span>
-              </div>
-              
-              <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <span>{isRtl ? 'الرتبة:' : 'Role:'}</span>
-                <span className="font-bold text-accent">{activeUser.role}</span>
-              </div>
-              
-              <div className={`flex justify-between items-center ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <span>{isRtl ? 'الموقع:' : 'Location:'}</span>
-                <span className="font-bold text-lightText dark:text-white">{activeUser.location}</span>
-              </div>
-            </div>
-
-            {isAuthenticated && (
-              <button
-                onClick={() => {
-                  setUserMenuOpen(false);
-                  handleLogout();
-                }}
-                className={`w-full mt-4 py-2.5 bg-red-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer ${
-                  isRtl ? 'flex-row-reverse' : ''
-                }`}
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>{t('logout')}</span>
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
 
   const isLandingPage = location.pathname === '/';
   const isOverDarkHero = isLandingPage && !isScrolled;
