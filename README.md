@@ -1,8 +1,8 @@
 # Fridgo
 
-> Fridgo is a full-stack smart kitchen and nutrition web application designed to reduce household food waste, simplify daily meal decisions, and provide instant nutritional visibility. Users can scan refrigerator photos to catalog ingredients, generate matched recipes with calorie estimates, interact with a context-aware cooking assistant, and look up nutrition facts or product barcodes in real time.
+![Fridgo Preview](public/fridgo-preview.webp)
 
-![Fridgo Hero Visual](public/fridge_hero_editorial.jpg)
+> Fridgo is a full-stack smart kitchen and nutrition web application designed to reduce household food waste, simplify daily meal decisions, and provide instant nutritional visibility. Users can scan refrigerator photos to catalog ingredients, generate matched recipes with calorie estimates, interact with a context-aware cooking assistant, and look up nutrition facts or product barcodes in real time.
 
 ---
 

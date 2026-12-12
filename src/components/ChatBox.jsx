@@ -15,10 +15,17 @@ export default function ChatBox() {
   const { selectedRecipe } = useSelector((state) => state.recipes);
 
   const [input, setInput] = useState('');
-  const chatEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
   }, [messages, loading]);
 
   const handleSend = async (e) => {
@@ -130,7 +137,10 @@ export default function ChatBox() {
       </div>
 
       {/* Chat messages */}
-      <div className="flex-1 overflow-y-auto min-h-0 pr-1 space-y-2.5 mb-3">
+      <div
+        ref={messagesContainerRef}
+        className="flex-1 overflow-y-auto min-h-0 pr-1 space-y-2.5 mb-3"
+      >
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -156,7 +166,6 @@ export default function ChatBox() {
             </div>
           </div>
         )}
-        <div ref={chatEndRef} />
       </div>
 
       {/* Input Submit */}
