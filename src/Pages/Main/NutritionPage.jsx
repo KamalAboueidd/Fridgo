@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { addItem } from '../../store/inventorySlice';
+import { selectRecipe } from '../../store/recipesSlice';
+import { addMessage } from '../../store/chatSlice';
 import Layout from '../../components/Layout';
 import { useLanguage } from '../../hooks/LanguageContext';
 import { getApiUrl } from '../../utils/api';
-import { Search, Flame, Plus, Check, Shuffle, Trash2, ExternalLink, X } from 'lucide-react';
+import { Search, Flame, Plus, Check, Shuffle, Trash2, ExternalLink, X, Clock } from 'lucide-react';
 
 const QUICK_FOODS = [
   { label: 'Chicken Breast', query: 'Chicken Breast' },
@@ -28,11 +31,22 @@ const QUICK_MEALS = [
 
 export default function NutritionPage() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { items: inventory } = useSelector((state) => state.inventory);
   const { isRtl, language } = useLanguage();
 
-  const [activeTab, setActiveTab] = useState('calories'); // 'calories' | 'meals'
+  const [activeTab, setActiveTab] = useState('recommend'); // 'recommend' | 'calories' | 'meals'
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // Recommend tab state
+  const [mealTime, setMealTime] = useState('lunch');
+  const [setting, setSetting] = useState('home');
+  const [mood, setMood] = useState('balanced');
+  const [contextNote, setContextNote] = useState('');
+  const [recommendations, setRecommendations] = useState([]);
+  const [recError, setRecError] = useState('');
+  const [recLoading, setRecLoading] = useState(false);
 
   // Calories tab state
   const [foods, setFoods] = useState([]);
@@ -93,8 +107,66 @@ export default function NutritionPage() {
     }
   };
 
+  const fetchRecommendations = async (e) => {
+    if (e) e.preventDefault();
+    setRecLoading(true);
+    setRecError('');
+    try {
+      const apiUrl = getApiUrl();
+      const res = await fetch(`${apiUrl}/api/recommend`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mealTime,
+          setting,
+          mood,
+          note: contextNote,
+          available_ingredients: inventory.map((i) => i.name),
+          language,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || 'Could not generate recommendations');
+      }
+      setRecommendations(data.recommendations || []);
+    } catch (err) {
+      setRecError(
+        isRtl
+          ? 'تعذر تحميل الترشيحات حالياً. تأكد من إعداد GEMINI_API_KEY على Vercel.'
+          : 'Could not load recommendations right now. Verify GEMINI_API_KEY is configured.'
+      );
+    } finally {
+      setRecLoading(false);
+    }
+  };
+
+  const handleCookRecommendation = (rec) => {
+    dispatch(selectRecipe({
+      id: rec.id,
+      title: rec.title,
+      description: rec.description,
+      matchPercent: 95,
+      prepTime: rec.prepTime,
+      calories: rec.calories,
+      image: rec.image,
+      matchedIngredients: rec.matchedIngredients || [],
+      otherIngredients: rec.otherIngredients || [],
+      steps: rec.steps || [],
+    }));
+    dispatch(addMessage({
+      role: 'assistant',
+      content: isRtl
+        ? `اخترت لك "${rec.title}" (${rec.calories}). الخطوة الأولى: ${rec.steps?.[0] || 'جهّز المكونات.'}`
+        : `Loaded "${rec.title}" (${rec.calories}). First step: ${rec.steps?.[0] || 'Prepare your ingredients.'}`,
+    }));
+    navigate('/detect');
+  };
+
   useEffect(() => {
-    if (activeTab === 'calories' && foods.length === 0) {
+    if (activeTab === 'recommend' && recommendations.length === 0) {
+      fetchRecommendations();
+    } else if (activeTab === 'calories' && foods.length === 0) {
       fetchFoods('oats');
     } else if (activeTab === 'meals' && meals.length === 0) {
       fetchMeals('pasta');
@@ -158,7 +230,17 @@ export default function NutritionPage() {
           </div>
 
           {/* Mode Tabs */}
-          <div className="flex items-center gap-2 bg-slate-100 dark:bg-[#121214] p-1 rounded-2xl">
+          <div className="flex flex-wrap items-center gap-1.5 bg-[#121214] p-1 rounded-2xl">
+            <button
+              onClick={() => setActiveTab('recommend')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                activeTab === 'recommend'
+                  ? 'bg-accent text-white'
+                  : 'text-darkMuted hover:text-white'
+              }`}
+            >
+              {isRtl ? 'ترشيحات لك' : 'Meal Picks'}
+            </button>
             <button
               onClick={() => {
                 setActiveTab('calories');
@@ -167,7 +249,7 @@ export default function NutritionPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 activeTab === 'calories'
                   ? 'bg-accent text-white'
-                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-white'
+                  : 'text-darkMuted hover:text-white'
               }`}
             >
               {isRtl ? 'حاسبة السعرات' : 'Calorie Lookup'}
@@ -180,7 +262,7 @@ export default function NutritionPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 activeTab === 'meals'
                   ? 'bg-accent text-white'
-                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-white'
+                  : 'text-darkMuted hover:text-white'
               }`}
             >
               {isRtl ? 'استكشاف الوصفات' : 'Dish Explorer'}
@@ -188,7 +270,8 @@ export default function NutritionPage() {
           </div>
         </div>
 
-        {/* Search Bar + Quick Chips */}
+        {/* Search Bar + Quick Chips (Only for Calorie Lookup & Dish Explorer) */}
+        {activeTab !== 'recommend' && (
         <div className="glass-panel p-5 sm:p-6 rounded-3xl space-y-4">
           <form onSubmit={handleSearch} className={`flex flex-col sm:flex-row gap-3 ${isRtl ? 'sm:flex-row-reverse' : ''}`}>
             <div className="relative flex-grow">
@@ -262,6 +345,215 @@ export default function NutritionPage() {
                 ))}
           </div>
         </div>
+        )}
+
+        {/* MEAL PICKS RECOMMENDER TAB */}
+        {activeTab === 'recommend' && (
+          <div className="space-y-6">
+            <form onSubmit={fetchRecommendations} className="glass-panel p-5 sm:p-6 rounded-3xl space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {/* Meal Time */}
+                <div className={isRtl ? 'text-right' : 'text-left'}>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-darkMuted block mb-2.5">
+                    {isRtl ? 'وقت الوجبة' : 'Meal Time'}
+                  </label>
+                  <div className={`flex flex-wrap gap-2 ${isRtl ? 'justify-end' : 'justify-start'}`}>
+                    {[
+                      { id: 'breakfast', en: 'Breakfast', ar: 'فطار' },
+                      { id: 'lunch', en: 'Lunch', ar: 'غداء' },
+                      { id: 'dinner', en: 'Dinner', ar: 'عشاء' },
+                      { id: 'snack', en: 'Late / Snack', ar: 'سناك' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setMealTime(opt.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          mealTime === opt.id
+                            ? 'bg-accent text-white'
+                            : 'bg-[#18181B] text-darkMuted hover:text-white'
+                        }`}
+                      >
+                        {isRtl ? opt.ar : opt.en}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Setting */}
+                <div className={isRtl ? 'text-right' : 'text-left'}>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-darkMuted block mb-2.5">
+                    {isRtl ? 'فين وهتاكل إزاي؟' : 'Setting'}
+                  </label>
+                  <div className={`flex flex-wrap gap-2 ${isRtl ? 'justify-end' : 'justify-start'}`}>
+                    {[
+                      { id: 'home', en: 'Cook at Home', ar: 'في البيت (من التلاجة)' },
+                      { id: 'eating_out', en: 'Eating Out', ar: 'أكل بره / أوردر' },
+                      { id: 'quick', en: 'Quick 10-Min', ar: 'سريع في 10 دقايق' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSetting(opt.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          setting === opt.id
+                            ? 'bg-accent text-white'
+                            : 'bg-[#18181B] text-darkMuted hover:text-white'
+                        }`}
+                      >
+                        {isRtl ? opt.ar : opt.en}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Mood / Goal */}
+                <div className={isRtl ? 'text-right' : 'text-left'}>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-darkMuted block mb-2.5">
+                    {isRtl ? 'المزاج أو الهدف' : 'Mood & Goal'}
+                  </label>
+                  <div className={`flex flex-wrap gap-2 ${isRtl ? 'justify-end' : 'justify-start'}`}>
+                    {[
+                      { id: 'light', en: 'Light', ar: 'خفيف' },
+                      { id: 'high_protein', en: 'High Protein', ar: 'بروتين عالي' },
+                      { id: 'comfort', en: 'Comfort', ar: 'أكل يدفّي' },
+                      { id: 'balanced', en: 'Balanced', ar: 'متوازن' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setMood(opt.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          mood === opt.id
+                            ? 'bg-accent text-white'
+                            : 'bg-[#18181B] text-darkMuted hover:text-white'
+                        }`}
+                      >
+                        {isRtl ? opt.ar : opt.en}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Activity / Craving Input + Submit */}
+              <div className={`flex flex-col sm:flex-row gap-3 pt-2 border-t border-white/5 ${isRtl ? 'sm:flex-row-reverse' : ''}`}>
+                <input
+                  type="text"
+                  value={contextNote}
+                  onChange={(e) => setContextNote(e.target.value)}
+                  placeholder={
+                    isRtl
+                      ? 'بتعمل إيه أو نفسك في إيه؟ (مثال: راجع من الجيم، بذاكر بالليل، خارج مع صحابي...)'
+                      : 'What are you doing or craving? (e.g. post-workout, studying late, out with friends...)'
+                  }
+                  className={`flex-grow bg-[#18181B] rounded-xl px-4 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-accent ${
+                    isRtl ? 'text-right' : 'text-left'
+                  }`}
+                />
+                <button
+                  type="submit"
+                  disabled={recLoading}
+                  className="px-6 py-3 bg-accent hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                >
+                  {recLoading
+                    ? (isRtl ? 'جاري الترشيح...' : 'Finding Meals...')
+                    : (isRtl ? 'رشّح لي وجبات' : 'Get Recommendations')}
+                </button>
+              </div>
+            </form>
+
+            {recError && (
+              <p className="text-xs text-amber-400 px-1">{recError}</p>
+            )}
+
+            {recLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="glass-panel rounded-2xl h-80 animate-pulse" />
+                ))}
+              </div>
+            ) : recommendations.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {recommendations.map((rec) => (
+                  <div
+                    key={rec.id}
+                    className={`glass-panel rounded-2xl overflow-hidden flex flex-col justify-between ${
+                      isRtl ? 'text-right' : 'text-left'
+                    }`}
+                  >
+                    <div>
+                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-900">
+                        <img
+                          src={rec.image}
+                          alt={rec.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                        <span className={`absolute bottom-2.5 ${isRtl ? 'right-3' : 'left-3'} text-xs font-bold text-white drop-shadow flex items-center gap-1`}>
+                          <Flame className="w-3.5 h-3.5 text-orange-400" />
+                          {rec.calories}
+                        </span>
+                        <span className={`absolute bottom-2.5 ${isRtl ? 'left-3' : 'right-3'} text-[11px] font-semibold text-zinc-200 drop-shadow flex items-center gap-1`}>
+                          <Clock className="w-3 h-3 text-accent" />
+                          {rec.prepTime}
+                        </span>
+                      </div>
+
+                      <div className="p-5 space-y-3">
+                        <div>
+                          <span className="text-[11px] font-semibold text-accent">
+                            {rec.settingLabel}
+                          </span>
+                          <h3 className="text-base font-bold text-white mt-0.5">
+                            {rec.title}
+                          </h3>
+                        </div>
+
+                        <p className="text-xs text-zinc-300 leading-relaxed">
+                          {rec.reason}
+                        </p>
+
+                        {/* Clean Macro Strip */}
+                        <div className={`flex items-center justify-between pt-3 border-t border-white/10 text-[11px] text-darkMuted ${
+                          isRtl ? 'flex-row-reverse' : ''
+                        }`}>
+                          <span>{isRtl ? 'بروتين' : 'Protein'}: <strong className="text-white">{rec.protein}</strong></span>
+                          <span>{isRtl ? 'كارب' : 'Carbs'}: <strong className="text-white">{rec.carbs}</strong></span>
+                          <span>{isRtl ? 'دهون' : 'Fat'}: <strong className="text-white">{rec.fat}</strong></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className={`px-5 pb-5 flex gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMeal({
+                          title: rec.title,
+                          image: rec.image,
+                          area: rec.settingLabel,
+                          category: rec.calories,
+                          ingredients: [...(rec.matchedIngredients || []), ...(rec.otherIngredients || [])],
+                          steps: rec.steps || [],
+                        })}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#18181B] hover:bg-[#222226] text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        {isRtl ? 'التفاصيل' : 'View Recipe'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCookRecommendation(rec)}
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-accent hover:bg-emerald-600 text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        {isRtl ? 'افتح في المساعد' : 'Cook in Workspace'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* CALORIE LOOKUP TAB */}
         {activeTab === 'calories' && (
@@ -500,8 +792,11 @@ export default function NutritionPage() {
               </div>
             )}
 
-            {/* Selected Meal Detail Modal */}
-            {selectedMeal && (
+          </div>
+        )}
+
+        {/* Selected Meal Detail Modal (Shared by Meal Picks & Dish Explorer) */}
+        {selectedMeal && (
               <div
                 onClick={() => setSelectedMeal(null)}
                 className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6"
@@ -573,8 +868,6 @@ export default function NutritionPage() {
                   </div>
                 </div>
               </div>
-            )}
-          </div>
         )}
 
       </div>

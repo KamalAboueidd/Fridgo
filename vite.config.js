@@ -31,6 +31,7 @@ function localApiPlugin() {
           '/api/recipes': () => import('./api/recipes.js'),
           '/api/chat': () => import('./api/chat.js'),
           '/api/nutrition': () => import('./api/nutrition.js'),
+          '/api/recommend': () => import('./api/recommend.js'),
         };
 
         const loader = handlers[route];
