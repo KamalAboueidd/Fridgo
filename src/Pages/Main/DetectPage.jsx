@@ -34,6 +34,7 @@ export default function DetectPage() {
 
   const [mobileTab, setMobileTab] = useState(1); // 1 = Scanner/Inventory, 2 = Recipes, 3 = Assistant
   const [uploadedImage, setUploadedImage] = useState(null);
+  const [selectedFile, setSelectedFile] = useState(null);
 
   return (
     <Layout>
@@ -91,6 +92,8 @@ export default function DetectPage() {
             <VisionBox
               uploadedImage={uploadedImage}
               setUploadedImage={setUploadedImage}
+              selectedFile={selectedFile}
+              setSelectedFile={setSelectedFile}
             />
             <InventoryPanel />
           </div>
@@ -120,6 +123,8 @@ export default function DetectPage() {
                   <VisionBox
                     uploadedImage={uploadedImage}
                     setUploadedImage={setUploadedImage}
+                    selectedFile={selectedFile}
+                    setSelectedFile={setSelectedFile}
                   />
                   <InventoryPanel />
                 </motion.div>

@@ -1,18 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { startScan, scanSuccess, scanFailure } from '../store/inventorySlice';
-import { useToast } from './ui/Toast';
 import { getApiUrl } from '../utils/api';
 import { Upload, X } from 'lucide-react';
 import Spinner from './ui/Spinner';
 import { useLanguage } from '../hooks/LanguageContext';
 
-export default function VisionBox({ uploadedImage, setUploadedImage }) {
+export default function VisionBox({ uploadedImage, setUploadedImage, selectedFile, setSelectedFile }) {
   const dispatch = useDispatch();
   const { scanning } = useSelector((state) => state.inventory);
-  const { showToast } = useToast();
   const { t, isRtl } = useLanguage();
-  const [selectedFile, setSelectedFile] = useState(null);
+  const fileInputRef = useRef(null);
   const [scanNotice, setScanNotice] = useState('');
 
   const handleDragOver = (e) => e.preventDefault();
@@ -141,14 +139,14 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
       <div
         onDragOver={handleDragOver}
         onDrop={handleDrop}
-        onClick={() => !scanning && document.getElementById('desktop-file-upload').click()}
+        onClick={() => !scanning && fileInputRef.current?.click()}
         className={`border border-dashed border-zinc-700 rounded-xl bg-[#18181B] hover:border-accent/60 transition-all flex flex-col items-center justify-center p-4 text-center cursor-pointer relative overflow-hidden group h-[120px] ${
           scanning ? 'pointer-events-none' : ''
         }`}
       >
         <input
+          ref={fileInputRef}
           type="file"
-          id="desktop-file-upload"
           className="hidden"
           accept="image/*"
           onChange={handleFileChange}
