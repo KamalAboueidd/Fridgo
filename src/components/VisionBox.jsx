@@ -116,14 +116,14 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
   };
 
   return (
-    <div className={`glass-panel p-5 sm:p-6 rounded-3xl flex flex-col justify-between min-h-[320px] ${
+    <div className={`glass-panel p-4 rounded-2xl flex flex-col justify-between shrink-0 ${
       isRtl ? 'text-right' : 'text-left'
     }`}>
       <div>
-        <h3 className="font-bold text-base text-lightText dark:text-white mb-1">
+        <h3 className="font-bold text-sm text-white mb-0.5">
           {t('aiVisionBox')}
         </h3>
-        <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+        <p className="text-[11px] text-darkMuted mb-3">
           {t('visionBoxDesc')}
         </p>
       </div>
@@ -133,7 +133,7 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
         onDragOver={handleDragOver}
         onDrop={handleDrop}
         onClick={() => !scanning && document.getElementById('desktop-file-upload').click()}
-        className={`flex-grow border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl bg-slate-50/70 dark:bg-[#18181B] hover:border-accent/60 transition-all flex flex-col items-center justify-center p-6 text-center cursor-pointer relative overflow-hidden group min-h-[160px] ${
+        className={`border border-dashed border-zinc-700 rounded-xl bg-[#18181B] hover:border-accent/60 transition-all flex flex-col items-center justify-center p-4 text-center cursor-pointer relative overflow-hidden group h-[120px] ${
           scanning ? 'pointer-events-none' : ''
         }`}
       >
@@ -173,11 +173,11 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
       </div>
 
       {/* Action buttons */}
-      <div className={`flex gap-3 mt-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+      <div className={`flex gap-2.5 mt-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
         <button
           onClick={triggerScan}
           disabled={scanning || !uploadedImage}
-          className="flex-grow py-3 px-4 bg-accent hover:bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+          className="flex-grow py-2.5 px-4 bg-accent hover:bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
         >
           <span>{t('scanFridgeImage')}</span>
         </button>

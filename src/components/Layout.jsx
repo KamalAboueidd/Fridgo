@@ -9,12 +9,13 @@ export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [navVisible, setNavVisible] = useState(true);
 
   const { language, setLanguage, t, isRtl } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const isLandingPage = location.pathname === '/';
+  const isDetectPage = location.pathname === '/detect';
 
   const navLinks = [
     { name: t('home'), path: '/' },
@@ -31,23 +32,12 @@ export default function Layout({ children }) {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
-      // Auto-hide/show navbar based on scroll direction
-      if (currentScrollY < 20) {
-        setNavVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        setNavVisible(false); // scrolling down
-      } else {
-        setNavVisible(true); // scrolling up
-      }
-      
-      setLastScrollY(currentScrollY);
       setIsScrolled(currentScrollY > 20);
       setShowScrollTop(currentScrollY > 300);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -72,7 +62,6 @@ export default function Layout({ children }) {
     }
   };
 
-  const isLandingPage = location.pathname === '/';
   const isOverDarkHero = isLandingPage && !isScrolled;
   const navTextClass = isOverDarkHero
     ? 'text-white hover:text-zinc-300'
@@ -81,10 +70,9 @@ export default function Layout({ children }) {
   return (
     <div className={`min-h-screen w-full overflow-x-clip bg-darkBg text-darkText transition-colors duration-350 flex flex-col selection:bg-accent/30 selection:text-white ${isRtl ? 'font-sans' : ''}`}>
       
-      {/* Navigation Header with slide animation on scroll */}
-      <header className={`fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 flex justify-center transition-all duration-500 ${
-        navVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
-      }`}>
+      {/* Fixed Navigation Header (Hidden on /detect workspace) */}
+      {!isDetectPage && (
+        <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 py-3 flex justify-center">
         <nav className={`w-full max-w-7xl px-6 py-1.5 transition-all duration-350 rounded-full ${
           isScrolled 
             ? 'glass-panel shadow-sm dark:shadow-2xl backdrop-blur-md bg-white/80 dark:bg-[#121214]/90' 
@@ -163,7 +151,8 @@ export default function Layout({ children }) {
           </div>
 
         </nav>
-      </header>
+        </header>
+      )}
 
       {/* MOBILE BOTTOM SHEET WITH BACKDROP */}
       <AnimatePresence>
@@ -252,12 +241,13 @@ export default function Layout({ children }) {
 
       {/* Main Content */}
       <main className={`flex-grow w-full flex flex-col ${
-        isLandingPage ? 'pt-0' : 'pt-36 md:pt-40'
+        isLandingPage || isDetectPage ? 'pt-0' : 'pt-28 md:pt-32'
       }`}>
         {children}
       </main>
 
-      {/* Footer (Premium Adaptive & Localized) */}
+      {/* Footer (Hidden on /detect so workspace fits cleanly in 100vh) */}
+      {!isDetectPage && (
       <footer className="w-full px-6 py-16 border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#09090B] text-lightMuted dark:text-darkMuted transition-colors duration-300">
         <div className="w-full max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-10 mb-12 text-center md:text-left">
           
@@ -300,6 +290,7 @@ export default function Layout({ children }) {
           </div>
         </div>
       </footer>
+      )}
 
       {/* Scroll-To-Top Button */}
       <AnimatePresence>

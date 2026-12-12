@@ -98,16 +98,16 @@ export default function ChatBox() {
   };
 
   return (
-    <div className={`glass-panel p-5 sm:p-6 rounded-3xl flex-grow min-h-[360px] flex flex-col justify-between ${
+    <div className={`glass-panel p-4 rounded-2xl flex-1 min-h-0 flex flex-col justify-between ${
       isRtl ? 'text-right' : 'text-left'
     }`}>
       {/* Header */}
-      <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-white/5 pb-4 mb-4 ${
+      <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2.5 mb-3 shrink-0 ${
         isRtl ? 'flex-row-reverse' : ''
       }`}>
         <div>
-          <h4 className="font-bold text-sm text-lightText dark:text-white">{t('aiAssistant')}</h4>
-          <p className="text-xs text-lightMuted dark:text-darkMuted mt-0.5">{t('visionModel')}</p>
+          <h4 className="font-bold text-sm text-white">{t('aiAssistant')}</h4>
+          <p className="text-[11px] text-darkMuted">{t('visionModel')}</p>
         </div>
 
         <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
@@ -130,7 +130,7 @@ export default function ChatBox() {
       </div>
 
       {/* Chat messages */}
-      <div className="flex-grow overflow-y-auto max-h-[240px] pr-1 space-y-3 mb-4">
+      <div className="flex-1 overflow-y-auto min-h-0 pr-1 space-y-2.5 mb-3">
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -160,7 +160,7 @@ export default function ChatBox() {
       </div>
 
       {/* Input Submit */}
-      <form onSubmit={handleSend} className={`flex gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5 ${
+      <form onSubmit={handleSend} className={`flex gap-2 pt-2.5 border-t border-white/5 shrink-0 ${
         isRtl ? 'flex-row-reverse' : ''
       }`}>
         <input
@@ -168,12 +168,12 @@ export default function ChatBox() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t('askAdjustments')}
-          className="flex-grow bg-slate-100 dark:bg-[#18181B] rounded-xl px-4 py-3 text-xs text-lightText dark:text-white placeholder-lightMuted dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-accent"
+          className="flex-grow bg-[#18181B] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!input.trim()}
-          className="px-4 py-3 bg-accent hover:bg-emerald-600 text-white rounded-xl transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer flex items-center justify-center"
+          className="px-3.5 py-2.5 bg-accent hover:bg-emerald-600 text-white rounded-xl transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer flex items-center justify-center"
         >
           <Send className="w-4 h-4" />
         </button>

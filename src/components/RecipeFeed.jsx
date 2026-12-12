@@ -117,28 +117,28 @@ export default function RecipeFeed() {
   };
 
   return (
-    <div className={`glass-panel p-5 sm:p-6 rounded-3xl min-h-[380px] flex flex-col justify-between ${
+    <div className={`glass-panel p-4 rounded-2xl flex flex-col flex-1 min-h-0 ${
       isRtl ? 'text-right' : 'text-left'
     }`}>
-      <div>
-        <div className={`flex flex-wrap justify-between items-center gap-3 mb-1.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
-          <h3 className="font-bold text-base text-lightText dark:text-white">
+      <div className="shrink-0">
+        <div className={`flex flex-wrap justify-between items-center gap-2 mb-0.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
+          <h3 className="font-bold text-sm text-white">
             {t('suggestedRecipes')}
           </h3>
           <button
             onClick={triggerFetchRecipes}
             disabled={loading}
-            className="px-4 py-2 bg-accent hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-1.5 bg-accent hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
           >
             {t('findRecipes')}
           </button>
         </div>
-        <p className="text-xs text-lightMuted dark:text-darkMuted mb-5">
+        <p className="text-[11px] text-darkMuted mb-3">
           {t('recipesDesc')}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-y-auto max-h-[360px] pr-1 flex-grow">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0 pr-1 flex-1">
         {loading ? (
           <>
             <RecipeSkeleton />
@@ -166,7 +166,7 @@ export default function RecipeFeed() {
                 }`}
               >
                 {/* Recipe Image Header */}
-                <div className="relative w-full h-32 shrink-0 overflow-hidden bg-zinc-900">
+                <div className="relative w-full h-24 shrink-0 overflow-hidden bg-zinc-900">
                   <img
                     src={recipe.image}
                     alt={recipe.title}
@@ -192,17 +192,17 @@ export default function RecipeFeed() {
                 </div>
 
                 {/* Card Body */}
-                <div className={`p-4 flex flex-col flex-grow justify-between ${isRtl ? 'text-right' : 'text-left'}`}>
+                <div className={`p-3 flex flex-col flex-grow justify-between ${isRtl ? 'text-right' : 'text-left'}`}>
                   <div>
-                    <h4 className="font-bold text-sm text-lightText dark:text-white line-clamp-1 mb-1">
+                    <h4 className="font-bold text-xs text-white line-clamp-1 mb-0.5">
                       {recipe.title}
                     </h4>
-                    <p className="text-xs text-lightMuted dark:text-darkMuted line-clamp-2 leading-relaxed mb-3">
+                    <p className="text-[11px] text-darkMuted line-clamp-2 leading-snug mb-2">
                       {recipe.description}
                     </p>
                   </div>
 
-                  <div className={`flex justify-between items-center pt-3 border-t border-slate-200/70 dark:border-white/5 mt-auto ${
+                  <div className={`flex justify-between items-center pt-2 border-t border-white/5 mt-auto ${
                     isRtl ? 'flex-row-reverse' : ''
                   }`}>
                     <div className={`flex items-center gap-3 text-[11px] text-lightMuted dark:text-darkMuted ${

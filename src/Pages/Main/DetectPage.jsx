@@ -37,28 +37,44 @@ export default function DetectPage() {
 
   return (
     <Layout>
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex flex-col space-y-6 pb-24 md:pb-12 flex-grow">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-20 md:pb-4 flex flex-col space-y-4 md:h-screen md:overflow-hidden flex-grow">
 
-        {/* Page Title & User State info */}
-        <div className={`flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-2 ${
-          isRtl ? 'sm:flex-row-reverse text-right' : ''
+        {/* Compact Workspace Header */}
+        <div className={`flex flex-wrap justify-between items-center gap-3 shrink-0 ${
+          isRtl ? 'flex-row-reverse text-right' : ''
         }`}>
-          <div className={isRtl ? 'flex flex-col items-end' : ''}>
-            <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-lightText dark:text-white">
-              {t('workspaceTitle')}
-            </h1>
-            <p className="text-xs text-darkMuted mt-1">
-              {t('guestMode')}
-            </p>
+          <div className={`flex items-center gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+            <Link
+              to="/"
+              className="text-xs font-semibold text-darkMuted hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <ArrowLeft className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+              <span>{t('home')}</span>
+            </Link>
+            <div className="h-4 w-px bg-white/10" />
+            <div>
+              <h1 className="text-lg md:text-xl font-extrabold tracking-tight text-white leading-tight">
+                {t('workspaceTitle')}
+              </h1>
+              <p className="text-[11px] text-darkMuted">
+                {t('guestMode')}
+              </p>
+            </div>
           </div>
           <div className={`flex flex-wrap items-center gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
+            <Link
+              to="/nutrition"
+              className="text-xs font-semibold text-darkMuted hover:text-white transition-colors"
+            >
+              {language === 'en' ? 'Nutrition' : 'السعرات'}
+            </Link>
             {inventory.length > 0 && (
               <button
                 onClick={() => {
                   dispatch(clearInventory());
                   showToast(t('inventoryWiped'), 'warning');
                 }}
-                className="px-4 py-2 bg-red-600 text-white text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-1.5 focus:outline-none"
+                className="px-3.5 py-1.5 bg-red-600 text-white text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-1.5 focus:outline-none"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{t('clearAll')}</span>
@@ -67,11 +83,11 @@ export default function DetectPage() {
           </div>
         </div>
 
-        {/* DESKTOP & TABLET BENTO GRID (Visible >= 768px) */}
-        <div className="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* DESKTOP & TABLET BENTO GRID (Fits comfortably in 100vh on laptop) */}
+        <div className="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
 
           {/* Column Left (Col-Span-5 on lg) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-4 min-h-0">
             <VisionBox
               uploadedImage={uploadedImage}
               setUploadedImage={setUploadedImage}
@@ -80,7 +96,7 @@ export default function DetectPage() {
           </div>
 
           {/* Column Right (Col-Span-7 on lg) */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="lg:col-span-7 flex flex-col gap-4 min-h-0">
             <RecipeFeed />
             <ChatBox />
           </div>
