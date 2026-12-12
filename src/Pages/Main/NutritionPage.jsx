@@ -519,9 +519,9 @@ export default function NutritionPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <button
                       onClick={() => setSelectedMeal(null)}
-                      className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white cursor-pointer"
+                      className="absolute top-4 right-4 p-1.5 text-white/90 hover:text-white cursor-pointer transition-colors focus:outline-none"
                     >
-                      <X className="w-4 h-4" />
+                      <X className="w-5 h-5 drop-shadow" />
                     </button>
                     <div className="absolute bottom-4 left-6 right-6">
                       <p className="text-xs font-semibold text-accent mb-1">
