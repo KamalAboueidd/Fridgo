@@ -18,18 +18,33 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, error: 'Message is required' });
     }
 
+    const userWroteArabic = /[\u0600-\u06FF]/.test(message);
+    const replyLang = userWroteArabic
+      ? 'natural Egyptian/Modern Standard Arabic'
+      : language === 'ar'
+        ? 'natural Egyptian/Modern Standard Arabic'
+        : 'concise, helpful English';
+
     const systemInstruction = `You are Fridgo's friendly, concise culinary assistant.
 Available fridge ingredients: ${available_ingredients.join(', ') || 'Not specified'}.
 Active recipe: ${recipe ? `${recipe.title} (Ingredients: ${(recipe.ingredients || []).join(', ')}; Steps: ${(recipe.directions || []).join(' | ')})` : 'None selected yet'}.
-Help the user with ingredient substitutions, calorie estimates, portion scaling, and step-by-step cooking guidance.
-Reply in ${language === 'ar' ? 'natural Egyptian/Modern Standard Arabic' : 'concise, helpful English'}. Keep answers practical and under 120 words unless asked for full steps.`;
+Help the user with cooking questions, ingredient substitutions, calorie estimates, portion scaling, and step-by-step guidance.
+Reply in ${replyLang}. Keep answers practical and under 120 words unless asked for full steps.`;
 
-    const recentHistory = Array.isArray(history)
-      ? history.slice(-6).map((m) => ({
-          role: m.role === 'user' ? 'user' : 'model',
-          parts: [{ text: String(m.content || '') }],
-        }))
-      : [];
+    // Sanitize history so it starts with a user turn and alternates cleanly
+    const rawHistory = Array.isArray(history) ? history.slice(-6) : [];
+    const recentHistory = [];
+    for (const m of rawHistory) {
+      const role = m.role === 'user' ? 'user' : 'model';
+      const text = String(m.content || '').trim();
+      if (!text) continue;
+      if (recentHistory.length === 0 && role !== 'user') continue;
+      if (recentHistory.length > 0 && recentHistory[recentHistory.length - 1].role === role) continue;
+      recentHistory.push({ role, parts: [{ text }] });
+    }
+    if (recentHistory.length > 0 && recentHistory[recentHistory.length - 1].role === 'user') {
+      recentHistory.pop();
+    }
 
     const reply = await callGemini({
       systemInstruction,

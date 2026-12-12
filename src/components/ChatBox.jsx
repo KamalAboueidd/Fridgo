@@ -110,9 +110,9 @@ export default function ChatBox() {
           <p className="text-xs text-lightMuted dark:text-darkMuted mt-0.5">{t('visionModel')}</p>
         </div>
 
-        <div className={`flex items-center gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
+        <div className={`flex items-center gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
           {selectedRecipe && (
-            <span className="text-[11px] text-accent bg-accent/10 px-3 py-1 rounded-full font-semibold max-w-[200px] sm:max-w-[260px] truncate">
+            <span className="text-xs text-accent font-semibold max-w-[200px] sm:max-w-[260px] truncate">
               {t('cookingActive', { title: selectedRecipe.title })}
             </span>
           )}
@@ -121,10 +121,10 @@ export default function ChatBox() {
               dispatch(clearChat());
               showToast(t('chatHistoryCleared'), 'info');
             }}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#18181B] hover:bg-slate-200 dark:hover:bg-[#222226] text-lightMuted dark:text-darkMuted hover:text-red-500 cursor-pointer transition-colors"
+            className="p-1.5 text-darkMuted hover:text-red-500 cursor-pointer transition-colors focus:outline-none"
             title="Clear Chat"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       </div>
