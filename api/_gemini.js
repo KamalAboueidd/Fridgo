@@ -1,7 +1,19 @@
-const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+function getCleanModel() {
+  const raw = (process.env.GEMINI_MODEL || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/^GEMINI_MODEL=/i, '')
+    .replace(/^models\//i, '')
+    .trim();
+  return /^[a-zA-Z0-9._-]+$/.test(raw) ? raw : 'gemini-3.5-flash-lite';
+}
 
 export function getGeminiApiKey() {
-  return process.env.GEMINI_API_KEY || '';
+  return (process.env.GEMINI_API_KEY || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/^GEMINI_API_KEY=/i, '')
+    .trim();
 }
 
 export async function callGemini({ contents, systemInstruction, responseMimeType }) {
@@ -10,7 +22,8 @@ export async function callGemini({ contents, systemInstruction, responseMimeType
     throw new Error('MISSING_GEMINI_API_KEY');
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${DEFAULT_MODEL}:generateContent?key=${apiKey}`;
+  const model = getCleanModel();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
   const body = {
     contents,
