@@ -37,7 +37,7 @@ export default function DetectPage() {
 
   return (
     <Layout>
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-20 md:pb-4 flex flex-col space-y-4 md:h-screen md:overflow-hidden flex-grow">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 pb-20 md:py-5 flex flex-col space-y-4 lg:h-[90vh] lg:max-h-[760px] lg:my-auto lg:overflow-hidden flex-grow">
 
         {/* Compact Workspace Header */}
         <div className={`flex flex-wrap justify-between items-center gap-3 shrink-0 ${
