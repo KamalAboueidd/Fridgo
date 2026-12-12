@@ -4,9 +4,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../store/authSlice';
 import { loadUserInventory } from '../store/inventorySlice';
 import { loadUserChat } from '../store/chatSlice';
-import { useTheme } from '../hooks/ThemeContext';
 import { useLanguage } from '../hooks/LanguageContext';
-import { Menu, X, LogOut, Sun, Moon, Globe, ChevronUp } from 'lucide-react';
+import { Menu, X, Globe, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import logoImg from '../assets/logo.PNG';
 
@@ -19,7 +18,6 @@ export default function Layout({ children }) {
   const [navVisible, setNavVisible] = useState(true);
 
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t, isRtl } = useLanguage();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -34,6 +32,7 @@ export default function Layout({ children }) {
 
   const navLinks = [
     { name: t('home'), path: '/' },
+    { name: language === 'en' ? 'Nutrition' : 'السعرات', path: '/nutrition' },
     { name: t('about'), path: '#about' },
     { name: t('features'), path: '#features' },
     { name: language === 'en' ? 'FAQ' : 'الأسئلة', path: '#faq' },
@@ -76,8 +75,12 @@ export default function Layout({ children }) {
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
         setMobileMenuOpen(false);
+      } else {
+        navigate('/');
+        setMobileMenuOpen(false);
       }
     } else {
+      e.preventDefault();
       navigate(path);
       setMobileMenuOpen(false);
     }
@@ -127,12 +130,12 @@ export default function Layout({ children }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className={`absolute top-full mt-2.5 z-50 w-64 glass-panel bg-white/95 dark:bg-[#131A26]/95 border border-slate-200 dark:border-white/10 rounded-2xl p-4 shadow-xl text-left ${
+            className={`absolute top-full mt-2.5 z-50 w-64 glass-panel bg-white/95 dark:bg-[#121214]/95 rounded-2xl p-4 shadow-xl text-left ${
               isRtl ? 'right-auto -left-4 md:-left-16 text-right' : '-right-4 md:-right-16 text-left'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`absolute -top-1.5 w-3 h-3 bg-white dark:bg-[#131A26] border-t border-l border-slate-200 dark:border-white/10 rotate-45 ${
+            <div className={`absolute -top-1.5 w-3 h-3 bg-white dark:bg-[#121214] rotate-45 ${
               isRtl ? 'left-8 md:left-20' : 'right-8 md:right-20'
             }`}></div>
             
@@ -178,7 +181,7 @@ export default function Layout({ children }) {
                   setUserMenuOpen(false);
                   handleLogout();
                 }}
-                className={`w-full mt-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 rounded-xl text-[10px] font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                className={`w-full mt-4 py-2.5 bg-red-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer ${
                   isRtl ? 'flex-row-reverse' : ''
                 }`}
               >
@@ -193,9 +196,13 @@ export default function Layout({ children }) {
   );
 
   const isLandingPage = location.pathname === '/';
+  const isOverDarkHero = isLandingPage && !isScrolled;
+  const navTextClass = isOverDarkHero
+    ? 'text-white hover:text-zinc-300'
+    : 'text-lightText dark:text-white hover:text-lightMuted dark:hover:text-darkMuted';
 
   return (
-    <div className={`min-h-screen bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText transition-colors duration-350 flex flex-col selection:bg-accent/30 selection:text-white ${isRtl ? 'font-sans' : ''}`}>
+    <div className={`min-h-screen w-full overflow-x-clip bg-darkBg text-darkText transition-colors duration-350 flex flex-col selection:bg-accent/30 selection:text-white ${isRtl ? 'font-sans' : ''}`}>
       
       {/* Navigation Header with slide animation on scroll */}
       <header className={`fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 flex justify-center transition-all duration-500 ${
@@ -203,8 +210,8 @@ export default function Layout({ children }) {
       }`}>
         <nav className={`w-full max-w-7xl px-6 py-1.5 transition-all duration-350 rounded-full ${
           isScrolled 
-            ? 'glass-panel shadow-sm dark:shadow-2xl backdrop-blur-md bg-white/70 dark:bg-[#131A26]/75' 
-            : 'bg-transparent border-transparent shadow-none'
+            ? 'glass-panel shadow-sm dark:shadow-2xl backdrop-blur-md bg-white/80 dark:bg-[#121214]/90' 
+            : 'bg-transparent shadow-none'
         }`}>
           
           {/* Desktop Grid Layout (Hidden on Mobile) */}
@@ -217,7 +224,7 @@ export default function Layout({ children }) {
                   key={link.name}
                   href={link.path}
                   onClick={(e) => handleNavClick(e, link.path)}
-                  className="text-xs font-bold tracking-wider text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-white transition-colors duration-250 cursor-pointer uppercase"
+                  className={`text-xs font-bold tracking-wider transition-colors duration-200 cursor-pointer uppercase ${navTextClass}`}
                 >
                   {link.name}
                 </a>
@@ -241,47 +248,19 @@ export default function Layout({ children }) {
               {/* Language Switcher */}
               <button
                 onClick={toggleLanguage}
-                className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/5 text-xs font-bold font-mono text-lightMuted dark:text-darkMuted hover:text-accent transition-all cursor-pointer flex items-center gap-1.5 focus:outline-none focus:ring-0 focus:ring-transparent focus:border-slate-200 dark:focus:border-white/15"
+                className={`px-2 py-1.5 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 focus:outline-none ${navTextClass}`}
                 title="Change Language"
               >
                 <Globe className="w-3.5 h-3.5 text-accent" />
-                <span className="text-[10px] font-bold uppercase">{language === 'en' ? 'العربية' : 'EN'}</span>
+                <span className="text-xs font-semibold">{language === 'en' ? 'العربية' : 'EN'}</span>
               </button>
 
-              {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-full border border-slate-200 dark:border-white/15 hover:bg-slate-50 dark:hover:bg-white/5 text-lightMuted dark:text-darkMuted hover:text-accent transition-all cursor-pointer focus:outline-none focus:ring-0 focus:ring-transparent focus:border-slate-200 dark:focus:border-white/15"
+              <Link
+                to="/detect"
+                className="px-5 py-2 text-xs font-semibold tracking-wider text-white bg-accent rounded-full hover:bg-emerald-600 transition-colors"
               >
-                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-              </button>
-
-              {isAuthenticated ? (
-                <>
-                  {renderUserMenu()}
-                  <Link
-                    to="/detect"
-                    className="px-5 py-2 text-xs font-semibold tracking-wider text-white bg-accent rounded-full hover:bg-emerald-600 transition-colors"
-                  >
-                    {t('detect')}
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    className="text-xs font-semibold tracking-wider text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-white transition-colors duration-200"
-                  >
-                    {t('signIn')}
-                  </Link>
-                  <Link
-                    to="/detect"
-                    className="px-5 py-2 text-xs font-semibold tracking-wider text-white bg-accent rounded-full hover:bg-emerald-600 transition-colors"
-                  >
-                    {t('detect')}
-                  </Link>
-                </>
-              )}
+                {t('detect')}
+              </Link>
             </div>
 
           </div>
@@ -297,12 +276,11 @@ export default function Layout({ children }) {
             </Link>
             
             <div className={`flex items-center gap-3.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
-              {isAuthenticated && renderUserMenu()}
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2 rounded-full border border-slate-200 dark:border-white/10 text-lightMuted dark:text-darkMuted hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer flex items-center justify-center animate-fade-in"
+                className={`p-2 cursor-pointer flex items-center justify-center focus:outline-none transition-colors ${navTextClass}`}
               >
-                <Menu className="w-4 h-4" />
+                <Menu className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -310,7 +288,7 @@ export default function Layout({ children }) {
         </nav>
       </header>
 
-      {/* MOBILE DRAWER SIDEBAR WITH BACKDROP */}
+      {/* MOBILE BOTTOM SHEET WITH BACKDROP */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
@@ -323,138 +301,72 @@ export default function Layout({ children }) {
               className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm md:hidden"
             />
 
-            {/* Sidebar Drawer */}
+            {/* Bottom Sheet */}
             <motion.div
-              initial={{ x: isRtl ? '-100%' : '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: isRtl ? '-100%' : '100%' }}
-              transition={{ type: 'tween', duration: 0.3 }}
-              className={`fixed top-0 bottom-0 ${
-                isRtl ? 'left-0' : 'right-0'
-              } w-80 max-w-[85%] bg-white/80 dark:bg-[#0B0F17]/85 backdrop-blur-lg z-50 p-6 flex flex-col justify-between shadow-2xl border-slate-200 dark:border-white/5 md:hidden ${
-                isRtl ? 'border-r' : 'border-l'
-              }`}
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+              className="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white dark:bg-[#121214] z-50 px-6 pt-3 pb-8 flex flex-col gap-5 shadow-2xl md:hidden"
             >
-              <div>
-                {/* Header inside Drawer */}
-                <div className={`flex justify-between items-center mb-8 pb-4 border-b border-slate-100 dark:border-white/5 ${
-                  isRtl ? 'flex-row-reverse' : ''
-                }`}>
-                  <img
-                    src={logoImg}
-                    className="h-9 w-auto filter dark:brightness-110"
-                    alt="Fridgo Logo"
-                  />
-                  <button
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 rounded-full border border-slate-150 dark:border-white/10 text-lightMuted dark:text-darkMuted hover:text-rose-500 cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+              {/* Drag Handle */}
+              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-zinc-700 mx-auto" />
 
-                {/* Navigation Links List */}
-                <div className={`flex flex-col space-y-4 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.name}
-                      href={link.path}
-                      onClick={(e) => handleNavClick(e, link.path)}
-                      className="text-sm font-bold tracking-wide text-lightMuted dark:text-darkMuted hover:text-accent transition-colors"
-                    >
-                      {link.name}
-                    </a>
-                  ))}
-                </div>
+              {/* Sheet Header */}
+              <div className={`flex justify-between items-center pb-3 border-b border-slate-100 dark:border-white/5 ${
+                isRtl ? 'flex-row-reverse' : ''
+              }`}>
+                <img
+                  src={logoImg}
+                  className="h-8 w-auto filter dark:brightness-110"
+                  alt="Fridgo Logo"
+                />
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 text-lightMuted dark:text-darkMuted hover:text-red-500 cursor-pointer focus:outline-none"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
 
-              {/* Toggles, Profile, and Actions Footer of Drawer */}
-              <div className="space-y-4">
-                
-                {/* Language Switcher Row */}
-                <div className={`flex items-center justify-between border-t border-slate-100 dark:border-white/5 pt-4 ${
-                  isRtl ? 'flex-row-reverse' : ''
-                }`}>
-                  <span className="text-xs font-bold text-lightMuted dark:text-darkMuted">
-                    {isRtl ? 'اللغة الحالية:' : 'Language:'}
+              {/* Navigation Links List */}
+              <div className={`flex flex-col divide-y divide-slate-100 dark:divide-white/5 ${isRtl ? 'text-right' : 'text-left'}`}>
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.path}
+                    onClick={(e) => handleNavClick(e, link.path)}
+                    className="py-3 text-sm font-bold text-lightText dark:text-white hover:text-accent transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+
+              {/* Language Switcher */}
+              <div className="border-t border-white/5 pt-4">
+                <div className={`flex items-center justify-between ${isRtl ? 'flex-row-reverse' : ''}`}>
+                  <span className="text-xs font-bold text-darkMuted">
+                    {isRtl ? 'اللغة:' : 'Language:'}
                   </span>
                   <button
                     onClick={toggleLanguage}
-                    className="px-4 py-1.5 rounded-full border border-slate-200 dark:border-white/10 text-xs font-bold font-mono text-lightMuted dark:text-darkMuted hover:text-accent focus:outline-none focus:ring-0 focus:ring-transparent focus:border-slate-200 dark:focus:border-white/10"
+                    className="px-2 py-1.5 text-xs font-semibold text-white hover:text-darkMuted transition-colors cursor-pointer focus:outline-none"
                   >
                     {language === 'en' ? 'العربية' : 'English'}
                   </button>
                 </div>
+              </div>
 
-                {/* Theme Switcher Row */}
-                <div className={`flex items-center justify-between border-t border-slate-100 dark:border-white/5 pt-2 ${
-                  isRtl ? 'flex-row-reverse' : ''
-                }`}>
-                  <span className="text-xs font-bold text-lightMuted dark:text-darkMuted">
-                    {isRtl ? 'المظهر (داكن/فاتح):' : 'Appearance:'}
-                  </span>
-                  <button
-                    onClick={toggleTheme}
-                    className="px-4 py-1.5 rounded-full border border-slate-200 dark:border-white/10 text-xs font-bold text-lightMuted dark:text-darkMuted hover:text-accent flex items-center gap-1.5 focus:outline-none focus:ring-0 focus:ring-transparent focus:border-slate-200 dark:focus:border-white/10"
-                  >
-                    {theme === 'light' ? (
-                      <>
-                        <Moon className="w-3.5 h-3.5" />
-                        <span>{isRtl ? 'داكن' : 'Dark'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sun className="w-3.5 h-3.5" />
-                        <span>{isRtl ? 'فاتح' : 'Light'}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Auth Block */}
-                <div className="border-t border-slate-100 dark:border-white/5 pt-4">
-                  {isAuthenticated ? (
-                    <div className={`flex flex-col space-y-3 ${isRtl ? 'text-right' : 'text-left'}`}>
-                      <div className="text-xs text-lightMuted dark:text-darkMuted font-mono">
-                        {user?.name || user?.email}
-                      </div>
-                      <Link
-                        to="/detect"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="w-full text-center py-2.5 text-xs font-bold tracking-wider text-white bg-accent rounded-full hover:bg-emerald-600 transition-colors"
-                      >
-                        {t('detect')}
-                      </Link>
-                      <button
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          handleLogout();
-                        }}
-                        className="w-full py-2.5 text-xs font-bold border border-rose-500/20 text-rose-500 hover:bg-rose-500/10 rounded-full flex items-center justify-center space-x-2 cursor-pointer"
-                      >
-                        <LogOut className="w-4 h-4" />
-                        <span>{t('logout')}</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col space-y-3">
-                      <Link
-                        to="/login"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="w-full text-center py-2.5 text-xs font-bold tracking-wider text-lightText dark:text-white border border-slate-200 dark:border-white/10 rounded-full hover:bg-slate-50 dark:hover:bg-white/5"
-                      >
-                        {t('signIn')}
-                      </Link>
-                      <Link
-                        to="/detect"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="w-full text-center py-2.5 text-xs font-bold tracking-wider text-white bg-accent rounded-full hover:bg-emerald-600 transition-colors"
-                      >
-                        {t('detect')}
-                      </Link>
-                    </div>
-                  )}
-                </div>
+              {/* Primary Action */}
+              <div className="border-t border-white/5 pt-4">
+                <Link
+                  to="/detect"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full text-center py-3 text-xs font-bold tracking-wider text-white bg-accent rounded-xl hover:bg-emerald-600 transition-colors"
+                >
+                  {t('detect')}
+                </Link>
               </div>
             </motion.div>
           </>
@@ -469,7 +381,7 @@ export default function Layout({ children }) {
       </main>
 
       {/* Footer (Premium Adaptive & Localized) */}
-      <footer className="w-full px-6 py-16 border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0B0F17]/50 text-lightMuted dark:text-darkMuted transition-colors duration-300">
+      <footer className="w-full px-6 py-16 border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#09090B] text-lightMuted dark:text-darkMuted transition-colors duration-300">
         <div className="w-full max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-10 mb-12 text-center md:text-left">
           
           {/* Column 1: Logo & Tagline */}
@@ -520,7 +432,7 @@ export default function Layout({ children }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-accent text-white hover:bg-emerald-600 hover:shadow-accent-glow transition-all duration-300 cursor-pointer flex items-center justify-center shadow-lg border border-white/10"
+            className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-accent text-white hover:bg-emerald-600 transition-all duration-300 cursor-pointer flex items-center justify-center shadow-lg"
             title="Scroll to Top"
           >
             <ChevronUp className="w-5 h-5" />
