@@ -197,3 +197,15 @@ npm run build
 1. Import the GitHub repository in Vercel.
 2. Add `GEMINI_API_KEY` under **Project Settings -> Environment Variables**.
 3. Deploy. All `/api/*` routes deploy as serverless functions, and all client routes (`/detect`, `/nutrition`) rewrite cleanly to `index.html`.
+
+---
+
+## Security
+
+> All API keys (`GEMINI_API_KEY`) are isolated exclusively in server-side environment variables and never exposed to the client bundle. Uploaded refrigerator images are compressed in-browser and processed ephemerally in memory without server persistence.
+
+---
+
+## License
+
+> Copyright (c) 2026 Kamal Abou Eid. Released under the MIT License for educational and portfolio review purposes. Unauthorized commercial redistribution, cloning as a competing product, or republishing this project's codebase, branding, and UI assets as your own without explicit written permission from the author is strictly prohibited.
