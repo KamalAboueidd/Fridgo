@@ -13,6 +13,7 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
   const { showToast } = useToast();
   const { t, isRtl } = useLanguage();
   const [selectedFile, setSelectedFile] = useState(null);
+  const [scanNotice, setScanNotice] = useState('');
 
   const handleDragOver = (e) => e.preventDefault();
   const handleDrop = (e) => {
@@ -21,9 +22,7 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
     if (file && file.type.startsWith('image/')) {
       setSelectedFile(file);
       setUploadedImage(URL.createObjectURL(file));
-      showToast(t('itemAdded', { name: file.name }), 'success');
-    } else {
-      showToast('Please upload a valid image file', 'error');
+      setScanNotice('');
     }
   };
 
@@ -32,16 +31,35 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
     if (file) {
       setSelectedFile(file);
       setUploadedImage(URL.createObjectURL(file));
-      showToast(t('itemAdded', { name: file.name }), 'success');
+      setScanNotice('');
     }
   };
 
-  const fileToBase64 = (file) =>
+  const compressImageToBase64 = (file) =>
     new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1024;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Failed to process image'));
+      };
+      img.src = objectUrl;
     });
 
   const triggerScan = async () => {
@@ -50,11 +68,12 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
     }
 
     dispatch(startScan());
+    setScanNotice('');
 
     const apiUrl = getApiUrl();
 
     try {
-      const imageBase64 = await fileToBase64(selectedFile);
+      const imageBase64 = await compressImageToBase64(selectedFile);
       const res = await fetch(`${apiUrl}/api/detect`, {
         method: 'POST',
         headers: {
@@ -62,56 +81,42 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
         },
         body: JSON.stringify({
           imageBase64,
-          mimeType: selectedFile.type || 'image/jpeg',
+          mimeType: 'image/jpeg',
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
+
       if (!res.ok) {
-        throw new Error(`Detection failed with status ${res.status}`);
+        throw new Error(data?.error || `Detection failed (${res.status})`);
       }
 
-      const data = await res.json();
-
       if (data?.success && Array.isArray(data.ingredients) && data.ingredients.length > 0) {
-        const formatted = data.ingredients.map((ing, index) => {
-          if (typeof ing === 'string') {
-            return {
-              id: `det_${Date.now()}_${index}`,
-              name: ing.charAt(0).toUpperCase() + ing.slice(1).toLowerCase(),
-              confidence: 0.95 - index * 0.02,
-              quantity: '1 unit',
-              category: 'Other',
-              addedAt: new Date().toISOString(),
-            };
-          }
-          return {
-            id: ing.id || `det_${Date.now()}_${index}`,
-            name: ing.name,
-            confidence: ing.confidence ?? 0.92,
-            quantity: ing.quantity || '1 unit',
-            category: ing.category || 'Other',
-            addedAt: ing.addedAt || new Date().toISOString(),
-          };
-        });
-
+        const formatted = data.ingredients.map((ing, index) => ({
+          id: ing.id || `det_${Date.now()}_${index}`,
+          name: ing.name,
+          confidence: ing.confidence ?? 0.9,
+          quantity: ing.quantity || '1 unit',
+          category: ing.category || 'Other',
+          addedAt: ing.addedAt || new Date().toISOString(),
+        }));
         dispatch(scanSuccess(formatted));
       } else {
-        throw new Error('No ingredients returned');
+        dispatch(scanFailure('No food detected'));
+        setScanNotice(
+          isRtl
+            ? 'لم يتم العثور على طعام أو مكونات في هذه الصورة. يرجى رفع صورة واضحة لثلاجتك أو لمكونات طعام.'
+            : 'No food or ingredients detected in this photo. Please upload a clear photo of food or your fridge.'
+        );
       }
     } catch (err) {
       console.error('Detection Error:', err);
       dispatch(scanFailure(err.message));
-
-      // Seamless portfolio demo fallback when GEMINI_API_KEY is not configured
-      setTimeout(() => {
-        const detected = [
-          { id: '1', name: 'Organic Eggs', confidence: 0.98, quantity: '6 pcs', category: 'Dairy/Protein', addedAt: new Date().toISOString() },
-          { id: '2', name: 'Baby Spinach', confidence: 0.95, quantity: '150g', category: 'Vegetables', addedAt: new Date().toISOString() },
-          { id: '3', name: 'Whole Milk', confidence: 0.92, quantity: '1L', category: 'Dairy/Protein', addedAt: new Date().toISOString() },
-          { id: '4', name: 'Cherry Tomatoes', confidence: 0.89, quantity: '200g', category: 'Vegetables', addedAt: new Date().toISOString() }
-        ];
-        dispatch(scanSuccess(detected));
-      }, 900);
+      setScanNotice(
+        isRtl
+          ? 'تعذر الاتصال بخدمة الفحص حالياً. تأكد من إعداد GEMINI_API_KEY وإعادة النشر.'
+          : 'Could not reach the vision service. Verify GEMINI_API_KEY is set and redeployed.'
+      );
     }
   };
 
@@ -171,6 +176,12 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
           </div>
         )}
       </div>
+
+      {scanNotice && (
+        <p className="text-[11px] text-amber-400 mt-2.5 leading-snug">
+          {scanNotice}
+        </p>
+      )}
 
       {/* Action buttons */}
       <div className={`flex gap-2.5 mt-3 ${isRtl ? 'flex-row-reverse' : ''}`}>

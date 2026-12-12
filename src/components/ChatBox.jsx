@@ -76,31 +76,14 @@ export default function ChatBox() {
       }));
     } catch (err) {
       console.error('Chat Error:', err);
-
-      // Seamless portfolio demo response when backend is offline
-      setTimeout(() => {
-        let replyContent = "Got it! Let me know if you want to substitute any ingredient or move to the next cooking step.";
-        const lowerQuery = userMessage.toLowerCase();
-
-        if (lowerQuery.includes('substitute') || lowerQuery.includes('swap') || lowerQuery.includes('replace')) {
-          replyContent = "You can substitute Whole Milk with Almond Milk or Oat Milk at a 1:1 ratio. For Truffle Oil, standard olive oil or butter works great.";
-        } else if (lowerQuery.includes('step') || lowerQuery.includes('next') || lowerQuery.includes('advance')) {
-          if (selectedRecipe && selectedRecipe.steps) {
-            replyContent = `Next step: ${selectedRecipe.steps[1] || 'Serve warm and enjoy your meal!'}`;
-          } else {
-            replyContent = "Select any recipe from the list above, and I will walk you through each step.";
-          }
-        } else if (lowerQuery.includes('hello') || lowerQuery.includes('hi')) {
-          replyContent = "Hi! Pick a recipe from your suggestions or ask me how to swap ingredients from your fridge.";
-        }
-
-        dispatch(sendMessageSuccess({
-          id: `msg_res_${Date.now()}`,
-          role: 'assistant',
-          content: replyContent,
-          timestamp: new Date().toISOString()
-        }));
-      }, 700);
+      dispatch(sendMessageSuccess({
+        id: `msg_res_${Date.now()}`,
+        role: 'assistant',
+        content: isRtl
+          ? 'تعذر الاتصال بمساعد الذكاء الاصطناعي حالياً. تأكد من إضافة GEMINI_API_KEY في إعدادات Vercel وعمل Redeploy.'
+          : 'Could not reach the AI assistant right now. Make sure GEMINI_API_KEY is saved in Vercel Environment Variables and redeployed.',
+        timestamp: new Date().toISOString()
+      }));
     }
   };
 

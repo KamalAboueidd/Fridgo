@@ -14,9 +14,11 @@ export default async function handler(req, res) {
 
     const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
 
-    const prompt = `Analyze this refrigerator or food image and list every clearly visible edible ingredient or food/drink item.
+    const prompt = `Inspect this image carefully.
+First determine if this image actually contains food, drinks, groceries, or an open refrigerator/pantry.
 Return a strict JSON object with this exact shape:
 {
+  "isFoodImage": true,
   "ingredients": [
     {
       "name": "Ingredient Name",
@@ -26,10 +28,11 @@ Return a strict JSON object with this exact shape:
     }
   ]
 }
-Rules:
-- Only include real food/drink items visible in the image.
-- Keep names concise and standard (e.g., "Organic Eggs", "Cherry Tomatoes", "Whole Milk").
-- Confidence must be a number between 0.75 and 0.99.
+Strict accuracy rules:
+- If the image shows a person, street, room, document, car, or anything WITHOUT real edible food/drinks, you MUST set "isFoodImage": false and "ingredients": [].
+- NEVER hallucinate or guess ingredients that are not clearly visible in the image.
+- Only include clearly visible food or drink items.
+- Confidence must be a realistic number between 0.70 and 0.99.
 - Maximum 12 items.`;
 
     const rawText = await callGemini({
@@ -51,16 +54,19 @@ Rules:
     });
 
     const parsed = JSON.parse(rawText);
-    const ingredients = (parsed?.ingredients || []).map((item, idx) => ({
-      id: `det_${Date.now()}_${idx}`,
-      name: String(item.name || 'Ingredient').trim(),
-      category: item.category || 'Other',
-      quantity: item.quantity || '1 unit',
-      confidence: typeof item.confidence === 'number' ? Math.min(0.99, Math.max(0.7, item.confidence)) : 0.92,
-      addedAt: new Date().toISOString(),
-    }));
+    const isFoodImage = parsed?.isFoodImage !== false && Array.isArray(parsed?.ingredients) && parsed.ingredients.length > 0;
+    const ingredients = isFoodImage
+      ? parsed.ingredients.map((item, idx) => ({
+          id: `det_${Date.now()}_${idx}`,
+          name: String(item.name || 'Ingredient').trim(),
+          category: item.category || 'Other',
+          quantity: item.quantity || '1 unit',
+          confidence: typeof item.confidence === 'number' ? Math.min(0.99, Math.max(0.7, item.confidence)) : 0.9,
+          addedAt: new Date().toISOString(),
+        }))
+      : [];
 
-    return res.status(200).json({ success: true, ingredients });
+    return res.status(200).json({ success: true, isFoodImage, ingredients });
   } catch (err) {
     const status = err.message === 'MISSING_GEMINI_API_KEY' ? 503 : 500;
     return res.status(status).json({
