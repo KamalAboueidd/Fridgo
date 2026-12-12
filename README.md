@@ -202,10 +202,10 @@ npm run build
 
 ## Security
 
-> All API keys (`GEMINI_API_KEY`) are isolated exclusively in server-side environment variables and never exposed to the client bundle. Uploaded refrigerator images are compressed in-browser and processed ephemerally in memory without server persistence.
+> All API keys (`GEMINI_API_KEY`) are isolated exclusively in server-side environment variables and never exposed to the client bundle. Uploaded refrigerator images are compressed in-browser and processed ephemerally in memory without server persistence. See [SECURITY.md](SECURITY.md) for full details.
 
 ---
 
 ## License
 
-> Copyright (c) 2026 Kamal Abou Eid. Released under the MIT License for educational and portfolio review purposes. Unauthorized commercial redistribution, cloning as a competing product, or republishing this project's codebase, branding, and UI assets as your own without explicit written permission from the author is strictly prohibited.
+> Copyright (c) 2026 Kamal Abou Eid. Released under the MIT License for portfolio review and educational reference. See [LICENSE.md](LICENSE.md) for full terms.
