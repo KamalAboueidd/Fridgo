@@ -15,12 +15,13 @@ export default {
         lightText: '#0F172A',
         lightMuted: '#64748B',
 
-        // Dark mode colors
-        darkBg: '#0B0F17',
-        darkSurface: '#131A26',
-        darkBorder: 'rgba(255, 255, 255, 0.08)',
-        darkText: '#F8FAFC',
-        darkMuted: '#94A3B8',
+        // Dark mode colors (True deep neutral darkness)
+        darkBg: '#09090B',
+        darkSurface: '#121214',
+        darkElevated: '#18181B',
+        darkBorder: 'rgba(255, 255, 255, 0.06)',
+        darkText: '#FAFAFA',
+        darkMuted: '#A1A1AA',
 
         // Core accents (dual theme adaptive)
         accent: {
@@ -30,7 +31,8 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Plus Jakarta Sans"', '"Cairo"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         'premium-light': '0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02)',

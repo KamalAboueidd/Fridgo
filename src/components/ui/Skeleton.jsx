@@ -2,13 +2,13 @@ import React from 'react';
 
 export const Skeleton = ({ className = '' }) => {
   return (
-    <div className={`animate-pulse rounded-lg bg-white/5 border border-white/5 ${className}`} />
+    <div className={`animate-pulse rounded-lg bg-slate-200/70 dark:bg-white/5 ${className}`} />
   );
 };
 
 export const RecipeSkeleton = () => {
   return (
-    <div className="glass-panel p-4 rounded-xl border-white/5 flex flex-col space-y-3">
+    <div className="bg-slate-50 dark:bg-[#18181B] p-4 rounded-2xl flex flex-col space-y-3">
       <Skeleton className="w-full h-36 rounded-lg" />
       <div className="flex justify-between items-center">
         <Skeleton className="w-1/2 h-5" />
@@ -28,7 +28,7 @@ export const InventorySkeleton = () => {
   return (
     <div className="space-y-3">
       {[1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02]">
+        <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#18181B]">
           <div className="flex items-center space-x-3">
             <Skeleton className="w-5 h-5 rounded-md" />
             <div className="space-y-2">
