@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Scan, ChefHat, Leaf, Play, ArrowRight, Check, HelpCircle, Star, Plus, Minus } from 'lucide-react';
+import { Scan, ChefHat, Leaf, ArrowRight, Check, HelpCircle, Star, Plus, Minus } from 'lucide-react';
 import Layout from '../../components/Layout';
 import { useLanguage } from '../../hooks/LanguageContext';
 
@@ -117,13 +117,16 @@ export default function LandingPage() {
 
         {/* Content overlayed inside a centered layout helper — always stays on the dark left side */}
         <div dir="ltr" className="relative z-10 w-full max-w-7xl mx-auto">
-          <div className="max-w-2xl flex flex-col text-left items-start">
+          <div
+            dir={isRtl ? 'rtl' : 'ltr'}
+            className={`max-w-xl flex flex-col ${isRtl ? 'text-right items-start' : 'text-left items-start'}`}
+          >
             {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl md:text-6xl font-sans font-black tracking-tight leading-[1.1] mb-6 text-white"
+              className="text-4xl md:text-6xl font-sans font-black tracking-tight leading-[1.15] mb-5 text-white"
             >
               {t('heroTitlePart1')} <br />
               <span className="text-accent">
@@ -136,7 +139,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-sm md:text-base text-slate-300 mb-8 leading-relaxed max-w-lg"
+              className="text-sm md:text-base text-zinc-300 mb-8 leading-relaxed max-w-lg"
             >
               {t('heroSubtitle')}
             </motion.p>
@@ -146,22 +149,21 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className={`flex flex-row items-center gap-3 w-full max-w-md ${isRtl ? 'flex-row-reverse' : ''}`}
+              className="flex flex-wrap items-center gap-3"
             >
               <Link
                 to="/detect"
-                className="flex-1 sm:flex-initial px-4 py-2.5 sm:px-8 sm:py-3.5 text-[10px] sm:text-xs font-bold tracking-widest text-white bg-accent rounded-full hover:bg-emerald-600 hover:shadow-accent-glow transition-all duration-300 flex items-center justify-center space-x-2 space-x-reverse cursor-pointer whitespace-nowrap"
+                className="px-6 py-3 text-xs font-bold text-white bg-accent rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <span>{t('getStarted')}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
+                <ArrowRight className={`w-4 h-4 shrink-0 ${isRtl ? 'rotate-180' : ''}`} />
               </Link>
-              <a
-                href="#demo"
-                className="flex-1 sm:flex-initial px-4 py-2.5 sm:px-8 sm:py-3.5 text-[10px] sm:text-xs font-bold tracking-widest text-white bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-all duration-300 flex items-center justify-center space-x-2 space-x-reverse cursor-pointer whitespace-nowrap"
+              <Link
+                to="/nutrition"
+                className="px-6 py-3 text-xs font-bold text-white bg-white/10 hover:bg-white/15 rounded-xl transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                <span>{t('viewDemo')}</span>
-              </a>
+                <span>{isRtl ? 'حاسبة السعرات' : 'Explore Calories'}</span>
+              </Link>
             </motion.div>
           </div>
         </div>
