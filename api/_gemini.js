@@ -5,7 +5,7 @@ function getCleanModel() {
     .replace(/^GEMINI_MODEL=/i, '')
     .replace(/^models\//i, '')
     .trim();
-  return /^[a-zA-Z0-9._-]+$/.test(raw) ? raw : 'gemini-3.5-flash-lite';
+  return /^gemini-[a-zA-Z0-9._-]+$/.test(raw) ? raw : 'gemini-3.5-flash-lite';
 }
 
 export function getGeminiApiKey() {

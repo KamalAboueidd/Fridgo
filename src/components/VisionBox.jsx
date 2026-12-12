@@ -74,16 +74,20 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
 
     try {
       const imageBase64 = await compressImageToBase64(selectedFile);
-      const res = await fetch(`${apiUrl}/api/detect`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          imageBase64,
-          mimeType: 'image/jpeg',
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 1500));
+      const [res] = await Promise.all([
+        fetch(`${apiUrl}/api/detect`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            imageBase64,
+            mimeType: 'image/jpeg',
+          }),
         }),
-      });
+        minDelay,
+      ]);
 
       const data = await res.json().catch(() => ({}));
 
@@ -197,8 +201,9 @@ export default function VisionBox({ uploadedImage, setUploadedImage }) {
             onClick={() => {
               setUploadedImage(null);
               setSelectedFile(null);
+              setScanNotice('');
             }}
-            className="p-3 bg-slate-100 dark:bg-[#18181B] hover:bg-slate-200 dark:hover:bg-[#222226] rounded-xl text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-white cursor-pointer transition-colors"
+            className="p-2 text-darkMuted hover:text-white cursor-pointer transition-colors focus:outline-none"
             title="Remove image"
           >
             <X className="w-4 h-4" />
