@@ -138,7 +138,7 @@ export default function RecipeFeed() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0 pr-1 flex-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 overflow-y-auto min-h-0 pr-1 flex-1 auto-rows-max">
         {loading ? (
           <>
             <RecipeSkeleton />
@@ -165,8 +165,8 @@ export default function RecipeFeed() {
                     : 'bg-slate-50 dark:bg-[#18181B] hover:bg-slate-100/80 dark:hover:bg-[#1E1E22]'
                 }`}
               >
-                {/* Recipe Image Header */}
-                <div className="relative w-full h-24 shrink-0 overflow-hidden bg-zinc-900">
+                {/* Recipe Square Image Header */}
+                <div className="relative w-full aspect-square shrink-0 overflow-hidden bg-zinc-900">
                   <img
                     src={recipe.image}
                     alt={recipe.title}
