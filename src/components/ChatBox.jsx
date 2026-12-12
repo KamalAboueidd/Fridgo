@@ -3,13 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addMessage, sendMessageStart, sendMessageSuccess, clearChat } from '../store/chatSlice';
 import { useToast } from './ui/Toast';
 import { getApiUrl } from '../utils/api';
-import { Send, ChefHat, Trash2 } from 'lucide-react';
+import { Send, Trash2 } from 'lucide-react';
 import { useLanguage } from '../hooks/LanguageContext';
 
 export default function ChatBox() {
   const dispatch = useDispatch();
   const { showToast } = useToast();
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, language } = useLanguage();
   const { messages, loading, sessionId } = useSelector((state) => state.chat);
   const { items: inventory } = useSelector((state) => state.inventory);
   const { selectedRecipe } = useSelector((state) => state.recipes);
@@ -45,13 +45,14 @@ export default function ChatBox() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'ngrok-skip-browser-warning': 'true',
         },
         body: JSON.stringify({
           message: userMessage,
           recipe: recipePayload,
           session_id: sessionId,
           available_ingredients: availableIngredients,
+          history: messages,
+          language,
         }),
       });
 
@@ -68,22 +69,22 @@ export default function ChatBox() {
       }));
     } catch (err) {
       console.error('Chat Error:', err);
-      
-      // Fallback local simulated reply to ensure a smooth offline demo
+
+      // Seamless portfolio demo response when backend is offline
       setTimeout(() => {
-        let replyContent = "I'm checking that adjustment. Let me know if you want to proceed to the next step!";
+        let replyContent = "Got it! Let me know if you want to substitute any ingredient or move to the next cooking step.";
         const lowerQuery = userMessage.toLowerCase();
-        
+
         if (lowerQuery.includes('substitute') || lowerQuery.includes('swap') || lowerQuery.includes('replace')) {
-          replyContent = "Sure! You can substitute Whole Milk for Almond Milk at a 1:1 ratio. For the Truffle Oil, standard olive oil or butter makes a great alternative.";
+          replyContent = "You can substitute Whole Milk with Almond Milk or Oat Milk at a 1:1 ratio. For Truffle Oil, standard olive oil or butter works great.";
         } else if (lowerQuery.includes('step') || lowerQuery.includes('next') || lowerQuery.includes('advance')) {
           if (selectedRecipe && selectedRecipe.steps) {
-            replyContent = `Perfect. Moving to the next step:\n\n* ${selectedRecipe.steps[1] || 'Serve and enjoy your freshly prepared culinary masterwork!'}`;
+            replyContent = `Next step: ${selectedRecipe.steps[1] || 'Serve warm and enjoy your meal!'}`;
           } else {
-            replyContent = "Select a recipe from the dashboard, and I will walk you through the cooking steps!";
+            replyContent = "Select any recipe from the list above, and I will walk you through each step.";
           }
         } else if (lowerQuery.includes('hello') || lowerQuery.includes('hi')) {
-          replyContent = "Hello! I am your AI recipe navigator. Ready to explore a dish from your scanned list?";
+          replyContent = "Hi! Pick a recipe from your suggestions or ask me how to swap ingredients from your fridge.";
         }
 
         dispatch(sendMessageSuccess({
@@ -92,30 +93,26 @@ export default function ChatBox() {
           content: replyContent,
           timestamp: new Date().toISOString()
         }));
-        showToast('Backend offline. Triggered simulated response.', 'info');
-      }, 1000);
+      }, 700);
     }
   };
 
   return (
-    <div className={`glass-panel p-5 rounded-3xl border-lightBorder dark:border-darkBorder flex-grow min-h-[380px] flex flex-col justify-between ${
+    <div className={`glass-panel p-5 sm:p-6 rounded-3xl flex-grow min-h-[360px] flex flex-col justify-between ${
       isRtl ? 'text-right' : 'text-left'
     }`}>
-      <div>
-        <div className={`flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3.5 mb-3.5 ${
-          isRtl ? 'flex-row-reverse' : ''
-        }`}>
-          <div className={`flex items-center space-x-2.5 ${isRtl ? 'space-x-reverse' : ''}`}>
-            <div className="w-8 h-8 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center">
-              <ChefHat className="w-4 h-4 text-accent" />
-            </div>
-            <div>
-              <h4 className="font-bold text-xs text-lightText dark:text-white">{t('aiAssistant')}</h4>
-              <p className="text-[9px] text-lightMuted dark:text-darkMuted font-mono">{t('visionModel')}</p>
-            </div>
-          </div>
+      {/* Header */}
+      <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-white/5 pb-4 mb-4 ${
+        isRtl ? 'flex-row-reverse' : ''
+      }`}>
+        <div>
+          <h4 className="font-bold text-sm text-lightText dark:text-white">{t('aiAssistant')}</h4>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mt-0.5">{t('visionModel')}</p>
+        </div>
+
+        <div className={`flex items-center gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
           {selectedRecipe && (
-            <span className="text-[9px] text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full font-semibold">
+            <span className="text-[11px] text-accent bg-accent/10 px-3 py-1 rounded-full font-semibold max-w-[200px] sm:max-w-[260px] truncate">
               {t('cookingActive', { title: selectedRecipe.title })}
             </span>
           )}
@@ -124,8 +121,8 @@ export default function ChatBox() {
               dispatch(clearChat());
               showToast(t('chatHistoryCleared'), 'info');
             }}
-            className="p-1.5 rounded-lg border border-lightBorder dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 text-lightMuted dark:text-darkMuted hover:text-rose-400 cursor-pointer"
-            title="Clear Chat Logs"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#18181B] hover:bg-slate-200 dark:hover:bg-[#222226] text-lightMuted dark:text-darkMuted hover:text-red-500 cursor-pointer transition-colors"
+            title="Clear Chat"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -133,37 +130,29 @@ export default function ChatBox() {
       </div>
 
       {/* Chat messages */}
-      <div className="flex-grow overflow-y-auto max-h-[220px] pr-1 space-y-4 mb-4">
+      <div className="flex-grow overflow-y-auto max-h-[240px] pr-1 space-y-3 mb-4">
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex items-start gap-2.5 ${
+            className={`flex items-start ${
               msg.role === 'user' ? 'justify-end' : 'justify-start'
-            } ${isRtl && msg.role !== 'user' ? 'flex-row-reverse' : ''}`}
+            }`}
           >
-            {msg.role !== 'user' && (
-              <div className="w-6 h-6 rounded-md bg-accent/20 border border-accent/30 flex items-center justify-center shrink-0">
-                <ChefHat className="w-3.5 h-3.5 text-accent" />
-              </div>
-            )}
-            <div className={`p-3 rounded-2xl max-w-[85%] text-xs leading-relaxed border ${
+            <div className={`px-4 py-3 rounded-2xl max-w-[85%] text-xs leading-relaxed whitespace-pre-line ${
               msg.role === 'user'
-                ? 'bg-accent/10 border-accent/20 text-accent rounded-tr-none'
-                : 'bg-white dark:bg-white/5 border-slate-100 dark:border-white/10 text-lightText dark:text-white rounded-tl-none shadow-sm'
+                ? 'bg-accent text-white font-medium'
+                : 'bg-slate-100 dark:bg-[#18181B] text-lightText dark:text-zinc-200'
             }`}>
               {msg.content}
             </div>
           </div>
         ))}
         {loading && (
-          <div className={`flex items-start gap-2.5 ${isRtl ? 'flex-row-reverse' : ''}`}>
-            <div className="w-6 h-6 rounded-md bg-accent/20 border border-accent/30 flex items-center justify-center shrink-0">
-              <ChefHat className="w-3.5 h-3.5 text-accent animate-pulse" />
-            </div>
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-150 dark:border-white/10 text-xs text-lightMuted dark:text-darkMuted rounded-tl-none flex items-center gap-1">
-              <div className="w-1 h-1 bg-accent rounded-full animate-bounce" />
-              <div className="w-1 h-1 bg-accent rounded-full animate-bounce [animation-delay:0.2s]" />
-              <div className="w-1 h-1 bg-accent rounded-full animate-bounce [animation-delay:0.4s]" />
+          <div className="flex items-start justify-start">
+            <div className="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#18181B] text-xs text-lightMuted dark:text-darkMuted flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce" />
+              <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce [animation-delay:0.2s]" />
+              <div className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce [animation-delay:0.4s]" />
             </div>
           </div>
         )}
@@ -171,7 +160,7 @@ export default function ChatBox() {
       </div>
 
       {/* Input Submit */}
-      <form onSubmit={handleSend} className={`flex gap-2 border-t border-slate-150 dark:border-white/5 pt-3.5 ${
+      <form onSubmit={handleSend} className={`flex gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5 ${
         isRtl ? 'flex-row-reverse' : ''
       }`}>
         <input
@@ -179,12 +168,12 @@ export default function ChatBox() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t('askAdjustments')}
-          className="flex-grow bg-slate-50 dark:bg-white/5 border border-lightBorder dark:border-white/10 rounded-xl p-3 text-xs text-lightText dark:text-white placeholder-lightMuted dark:placeholder-white/35 focus:outline-none focus:border-accent"
+          className="flex-grow bg-slate-100 dark:bg-[#18181B] rounded-xl px-4 py-3 text-xs text-lightText dark:text-white placeholder-lightMuted dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!input.trim()}
-          className="p-3 bg-accent hover:bg-emerald-600 text-white rounded-xl transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+          className="px-4 py-3 bg-accent hover:bg-emerald-600 text-white rounded-xl transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer flex items-center justify-center"
         >
           <Send className="w-4 h-4" />
         </button>

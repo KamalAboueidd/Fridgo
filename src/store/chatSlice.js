@@ -25,7 +25,7 @@ const getInitialChatMessages = () => {
     {
       id: 'msg_1',
       role: 'assistant',
-      content: "Hi, I'm Fridgo AI, your culinary assistant! I see you have Organic Eggs, Baby Spinach, Whole Milk, and Cherry Tomatoes in your inventory. Let's make something amazing. You can choose a recipe from the suggested list, or tell me what you're craving and I will customize a recipe for you!",
+      content: "Welcome! I see Organic Eggs, Baby Spinach, Whole Milk, and Cherry Tomatoes in your inventory. Pick any suggested recipe above, or ask me for ingredient swaps and cooking steps.",
       timestamp: new Date(Date.now() - 1000 * 60 * 5).toISOString() // 5 mins ago
     }
   ];
