@@ -33,8 +33,27 @@ export default function DetectPage() {
   const { items: inventory } = useSelector((state) => state.inventory);
 
   const [mobileTab, setMobileTab] = useState(1); // 1 = Scanner/Inventory, 2 = Recipes, 3 = Assistant
-  const [uploadedImage, setUploadedImage] = useState(null);
+  const [uploadedImage, setUploadedImageState] = useState(() => {
+    try {
+      return sessionStorage.getItem('fridgo_uploaded_image') || null;
+    } catch {
+      return null;
+    }
+  });
   const [selectedFile, setSelectedFile] = useState(null);
+
+  const setUploadedImage = (img) => {
+    setUploadedImageState(img);
+    try {
+      if (img) {
+        sessionStorage.setItem('fridgo_uploaded_image', img);
+      } else {
+        sessionStorage.removeItem('fridgo_uploaded_image');
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
 
   return (
     <Layout>
@@ -139,7 +158,7 @@ export default function DetectPage() {
                   transition={{ duration: 0.2 }}
                   className="space-y-6 flex-grow flex flex-col"
                 >
-                  <RecipeFeed />
+                  <RecipeFeed onRecipeSelect={() => setMobileTab(3)} />
                 </motion.div>
               )}
 

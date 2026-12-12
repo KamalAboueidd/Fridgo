@@ -15,7 +15,7 @@ import { Clock, Flame, Heart, ChevronRight } from 'lucide-react';
 import { RecipeSkeleton } from './ui/Skeleton';
 import { useLanguage } from '../hooks/LanguageContext';
 
-export default function RecipeFeed() {
+export default function RecipeFeed({ onRecipeSelect }) {
   const dispatch = useDispatch();
   const { showToast } = useToast();
   const { t, isRtl, language } = useLanguage();
@@ -86,7 +86,9 @@ export default function RecipeFeed() {
 
   const handleSelectRecipe = (recipe) => {
     dispatch(selectRecipe(recipe));
-    showToast(t('activeGuide', { title: recipe.title }), 'success');
+    if (onRecipeSelect) {
+      onRecipeSelect();
+    }
 
     dispatch(addMessage({
       role: 'user',

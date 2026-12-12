@@ -13,24 +13,28 @@ export default function VisionBox({ uploadedImage, setUploadedImage, selectedFil
   const fileInputRef = useRef(null);
   const [scanNotice, setScanNotice] = useState('');
 
+  const handleFileSelection = async (file) => {
+    if (!file || !file.type.startsWith('image/')) return;
+    setSelectedFile(file);
+    setScanNotice('');
+    try {
+      const compressed = await compressImageToBase64(file);
+      setUploadedImage(compressed);
+    } catch {
+      setUploadedImage(URL.createObjectURL(file));
+    }
+  };
+
   const handleDragOver = (e) => e.preventDefault();
   const handleDrop = (e) => {
     e.preventDefault();
     const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('image/')) {
-      setSelectedFile(file);
-      setUploadedImage(URL.createObjectURL(file));
-      setScanNotice('');
-    }
+    handleFileSelection(file);
   };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setSelectedFile(file);
-      setUploadedImage(URL.createObjectURL(file));
-      setScanNotice('');
-    }
+    handleFileSelection(file);
   };
 
   const compressImageToBase64 = (file) =>
@@ -61,7 +65,7 @@ export default function VisionBox({ uploadedImage, setUploadedImage, selectedFil
     });
 
   const triggerScan = async () => {
-    if (!selectedFile) {
+    if (!selectedFile && !uploadedImage) {
       return;
     }
 
@@ -71,7 +75,9 @@ export default function VisionBox({ uploadedImage, setUploadedImage, selectedFil
     const apiUrl = getApiUrl();
 
     try {
-      const imageBase64 = await compressImageToBase64(selectedFile);
+      const imageBase64 = selectedFile
+        ? await compressImageToBase64(selectedFile)
+        : uploadedImage;
       const minDelay = new Promise((resolve) => setTimeout(resolve, 1500));
       const [res] = await Promise.all([
         fetch(`${apiUrl}/api/detect`, {
